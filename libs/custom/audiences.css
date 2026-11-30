@@ -3,6 +3,34 @@
 body.dark-mode .aud{--aud-neutral:#22262e}
 .aud{--bh:48px}
 .aud-pyr{display:flex;align-items:stretch;justify-content:center;gap:16px;max-width:600px;margin:0 auto}
+/* pyramid | brace | catalog: clicking a layer swings the brace to it and opens its catalog */
+.aud-main{display:grid;grid-template-columns:auto 24px minmax(0,1fr);column-gap:12px;align-items:start}
+.aud-main .aud-pyr{grid-column:1;grid-row:1;margin:0;gap:14px;align-self:center}
+.aud-brace{grid-column:2;grid-row:1;align-self:stretch;width:24px;height:100%;min-height:calc(var(--bh) * 4);overflow:visible;
+  fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s ease;--brace:v}
+.aud-panel{grid-column:3;grid-row:1;min-width:0}
+.aud-cd .ct{display:flex;flex-direction:column;gap:7px;min-width:0}
+/* desktop catalog: compact rows (thumbnail beside the text), so it stands about as tall as the pyramid */
+@media (min-width:761px){
+  .aud{--bh:60px}
+  .aud-main .aud-cards{gap:10px}
+  .aud-main .aud-cd{flex-direction:row;align-items:center;gap:10px;padding:7px}
+  .aud-main .aud-vis{flex:0 0 64px;width:64px;aspect-ratio:4/3;border-radius:6px}
+  .aud-main .aud-vis:not(.aud-img)>*{transform:scale(.52)}
+  .aud-main .aud-vis .aud-sp{display:none}
+  .aud-main .aud-img .aud-play{width:20px;height:20px;left:4px;bottom:4px}
+  .aud-main .aud-img .aud-play i{font-size:9px;margin-left:2px}
+  .aud-main .aud-cd .ct{gap:3px}
+  .aud-main .aud-cd .tt{font-size:13px;margin:0}
+  .aud-main .aud-cd .mt{font-size:11px;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+.aud-main .aud-head{margin:0 0 .6rem}
+.aud-main .aud-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aud-main .aud-lbs{grid-template-columns:auto}
+.aud-main .aud-tg{display:none}
+.aud-main .aud-lb .s-sm{display:block}
+.aud-main .aud-lb{border-right:2px solid transparent;padding-right:10px;transition:opacity .2s ease,border-color .2s ease}
+.aud-main .aud-lb.on{border-right-color:var(--accent-primary,#33c3f0)}
 .aud-tri-wrap{flex:0 0 auto;height:calc(var(--bh) * 4);display:flex}
 .aud-tri{display:block;height:100%;width:auto;overflow:visible}
 .aud-band{cursor:pointer}
@@ -82,6 +110,14 @@ body.dark-mode .aud-lb:not(.on){opacity:.72}
   .aud-lb .lt{display:none}
     .aud-flow{display:flex;flex-direction:column;align-items:center;gap:4px}
   .aud-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .aud-main .aud-lb{border-right:0;padding-right:4px}
+}
+/* narrower screens: everything stacks, and the brace lies flat under the pyramid */
+@media (max-width:760px){
+  .aud-main{grid-template-columns:minmax(0,1fr)}
+  .aud-main .aud-pyr,.aud-brace,.aud-panel,.aud-flow{grid-column:1;grid-row:auto}
+  .aud-main .aud-pyr{margin:0 auto}
+  .aud-brace{--brace:h;width:100%;height:22px;min-height:0;margin:14px 0 10px}
 }
 @media (prefers-reduced-motion:reduce){.aud-cd{animation:none;opacity:1;transform:none}.aud-ly,.aud-lb,.aud-cd{transition:none}}
 .aud-hint{color:var(--muted-color,#777)}
@@ -108,3 +144,4 @@ body.dark-mode .aud-lb:not(.on){opacity:.72}
   .writing-cards .aud-cd{flex-direction:row;align-items:center;gap:12px}
   .writing-cards .aud-vis{flex:0 0 112px}
 }
+@media (min-width:761px){.aud-main{min-height:calc(var(--bh) * 4)}}

@@ -1,0 +1,44 @@
+<!-- Research & Teaching coin (3D, rendered by libs/custom/coin3d.js, loaded only when the section is near the screen) -->
+<div class="rt-coin" id="rt-coin">
+  <div class="rt-stage" role="img" aria-label="A gold coin that turns slowly: research on one side, teaching on the other"></div>
+  <i class="rt-shadow" aria-hidden="true"></i>
+  <div class="rt-links">
+    <a data-side="research" href="{{ '/research/' | prepend: site.baseurl }}">Research page</a>
+    <a data-side="teaching" href="https://teaching.amirhkarimi.com">Teaching site</a>
+  </div>
+  <script type="module">
+    const el = document.getElementById('rt-coin');
+    // Desktop: the coin spans from the top of the section title to the bottom of the first paragraph,
+    // and the paragraph narrows to make room. (Width and height depend on each other, so settle in a few passes.)
+    const sec = el && el.closest('.docs-section'), text = el && el.parentElement.querySelector('.rt-text');
+    const title = sec && sec.querySelector('h4'), para = text && text.querySelector('p');
+    const wide = window.matchMedia('(min-width: 761px)');
+    const FILL = 0.91;                       // the coin fills 91% of its square
+    const fit = () => {
+      if (!wide.matches || !title || !para) { el.classList.remove('rt-span'); el.style.cssText = ''; if (text) text.style.paddingRight = ''; return; }
+      el.classList.add('rt-span');
+      let d = parseFloat(el.style.getPropertyValue('--d')) || 220;
+      for (let i = 0; i < 4; i++) {
+        text.style.paddingRight = Math.round(d * FILL + 40) + 'px';
+        const s = sec.getBoundingClientRect(), t = title.getBoundingClientRect(), p = para.getBoundingClientRect();
+        d = Math.max(150, Math.min(300, (p.bottom - t.top) / FILL));
+        el.style.setProperty('--d', Math.round(d) + 'px');
+        el.style.top = Math.round(t.top - s.top - d * (1 - FILL) / 2) + 'px';
+      }
+    };
+    if (sec && text) {
+      fit();
+      if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(fit)).observe(sec);
+      wide.addEventListener && wide.addEventListener('change', fit);
+      document.fonts && document.fonts.ready.then(fit);
+    }
+    if (el && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        import('{{ "/libs/custom/coin3d.js" | prepend: site.baseurl }}').catch(() => el.classList.add('rt-no3d'));
+      }, { rootMargin: '300px' });
+      io.observe(el);
+    }
+  </script>
+</div>
