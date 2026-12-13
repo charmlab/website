@@ -1,30 +1,24 @@
 {% assign paper = include.paper %}
-<div class="paper-card">
-  {% if paper.banner %}
-    <div class="banner">{{ paper.banner }}</div>
-  {% endif %}
-
-  <div class="paper-buttons">
-    {% if paper.paper_pdf %}
-      <a class="button" href="{{ paper.paper_pdf }}" target="_blank">Paper</a>
-    {% endif %}
-    {% if paper.slides %}
-      <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank">Slides</a>
-    {% endif %}
-    {% if paper.code %}
-      <a class="button" href="{{ paper.code | prepend: site.baseurl }}" target="_blank">Code</a>
-    {% endif %}
-    {% if paper.video %}
-      <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-    {% endif %}
+<article data-pillars="{{ paper.pillars | join: '|' | escape }}"{% unless paper.pillars contains "Selected" %} hidden{% endunless %}>
+  {% if paper.banner %}<span class="paper-ribbon">{{ paper.banner | escape }}</span>{% endif %}
+  <div class="paper-info">
+    <h3>{{ paper.title }}</h3>
+    <div class="paper-authors">{{ paper.authors }}</div>
+    <div class="paper-venue">
+      <small>{{ paper.venue }}</small>
+      {% include paper_metric.html link=true %}
+      {% include paper_award.html %}
+    </div>
   </div>
-
-  <div class="paper-details">
-    📝 <b class="paper-title">{{ paper.title }}</b>
-    {% if paper.venue %} <br><span class="venue-line">🏛️ <i>{{ paper.venue }}</i></span>{% endif %}
-    {% if paper.acceptance_rate %} <span class="venue-line" style="color:red;"> (acceptance rate: {{ paper.acceptance_rate }})</span>{% endif %}
-    {% if paper.impact_factor %} <span class="venue-line" style="color:red;"> (impact factor: {{ paper.impact_factor }})</span>{% endif %}
-    <span class="author-line"> <br>✍️ {{ paper.authors }}</span>
-    {% if paper.tldr %} <span class="tldr-line"><br>✨ <b class="tldr-label">TL;DR:</b> {{ paper.tldr }}</span> {% endif %}
+  <div class="links">
+    {% if paper.paper_pdf and paper.paper_pdf != "" %}<a href="{{ paper.paper_pdf }}">Paper ↗</a>{% endif %}
+    {% if paper.post %}
+      {% assign blog_post = site.posts | where: "slug", paper.post | first %}
+      {% if blog_post %}<a href="{{ blog_post.url }}">Blog →</a>{% endif %}
+    {% endif %}
+    {% if paper.slides %}<a href="{{ paper.slides }}">Slides ↗</a>{% endif %}
+    {% if paper.code %}<a href="{{ paper.code }}">Code ↗</a>{% endif %}
+    {% if paper.video %}<a href="{{ paper.video }}">Video ↗</a>{% endif %}
   </div>
-</div>
+  {% include tldr.html paper=paper %}
+</article>

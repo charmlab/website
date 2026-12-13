@@ -3,6 +3,10 @@
 <head>
   {% assign page_title = page.title | default: "Home" %}
   {% assign page_description = page.description | default: "Official website of Amir H. Karimi, Assistant Professor at the University of Waterloo and lead of the CHARM Lab, featuring research, publications, teaching, and group information." %}
+  {% if page.portfolio %}
+    {% assign page_description = site.data.lab.pitch %}
+    {% assign page_title = page.title | append: " — " | append: page_description %}
+  {% endif %}
   {% assign site_root = site.url | append: site.baseurl %}
   {% if page.url == "/" or page.url == "/index.html" %}
     {% assign canonical_url = site_root | append: "/" %}
@@ -14,7 +18,7 @@
   <!-- Basic Page Needs
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta charset="utf-8">
-  <title>{{ site.data.main_info.name }} | {{ page_title }}</title>
+  <title>{{ site.data.main_info.name }} | {{ page_title | escape }}</title>
   <meta name="description" content="{{ page_description }}">
   <meta name="author" content="Amir-Hossein Karimi">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -34,6 +38,17 @@
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  {% if page.portfolio %}
+  <link rel="stylesheet" href="/libs/external/font-awesome-4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/libs/external/academicons-1.8.6/css/academicons.min.css">
+  {% unless page.nav %}
+  <link rel="stylesheet" href="/libs/custom/coin.css">
+  <link rel="stylesheet" href="/libs/custom/audiences.css">
+  <script defer src="/libs/custom/audiences.js"></script>
+  {% endunless %}
+  <link rel="stylesheet" href="/assets/portfolio.css">
+  <script defer src="/assets/portfolio.js"></script>
+  {% else %}
   <!-- FONT
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +95,7 @@
   <script defer src={{ "/libs/custom/my_js.js" | prepend: site.baseurl }}></script>
   <script defer src={{ "/libs/custom/audiences.js" | prepend: site.baseurl }}></script>
 
+  {% endif %}
   <!-- Favicon
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <link rel="icon" type="image/png" href={{ "/libs/icon.png" | prepend: site.baseurl }}>
@@ -129,8 +145,8 @@
       {
         "@type": "ResearchOrganization",
         "@id": "{{ site_root }}/#charm-lab",
-        "name": "Collaborative Human-AI Reasoning Machines (CHARM) Lab",
-        "alternateName": "CHARM Lab",
+        "name": "CHARM Lab",
+        "description": {{ site.data.lab.pitch | jsonify }},
         "url": "{{ site_root }}/research/",
         "parentOrganization": {
           "@type": "CollegeOrUniversity",
@@ -144,8 +160,8 @@
           "Trustworthy AI",
           "Causal Reasoning",
           "Explainable AI",
-          "Neuro-symbolic Learning",
-          "Human-AI Interaction"
+          "AI Evaluation",
+          "Algorithmic Recourse"
         ]
       },
       {
@@ -225,8 +241,12 @@
   </script>
   {% endif %}
 
+  {% include google_analytics.html %}
 </head>
 <body>
+  {% if page.portfolio %}
+    {% include portfolio.html %}
+  {% else %}
 
   <!-- Primary Page Layout
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
@@ -235,7 +255,7 @@
     {% if page.nav == "research" %}
     <section class="header lab-header">
       <h1>✨CHARM Lab✨</h1>
-      <p class="text-gray">Collaborative Human-AI Reasoning Machines · University of Waterloo</p>
+      <p class="text-gray">Inspect &amp; Correct · University of Waterloo</p>
       <p class="text-gray">Led by <a href={{ "/" | prepend: site.baseurl }}>Amir-Hossein Karimi</a></p>
     </section>
     {% else %}
@@ -300,7 +320,7 @@
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#bio" | prepend: site.baseurl }}>bio</a></li>
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#group" | prepend: site.baseurl }}>✨CHARM Lab✨</a></li>
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#research-teaching" | prepend: site.baseurl }}>research &amp; teaching</a></li>
-          <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#writing" | prepend: site.baseurl }}>writing</a></li>
+          <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#writing" | prepend: site.baseurl }}>strategic guidance</a></li>
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#misc" | prepend: site.baseurl }}>Misc.</a></li>
           {% endif %}
           <li class="navbar-item navbar-item-right">
@@ -362,35 +382,7 @@
 
   </div>
 
-  <!-- Google Analytics -->
-  {% if site.data.main_info.google_analytics_tracking_id %}
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-
-    function loadAnalytics() {
-      if (window.__gaLoaded) return;
-      window.__gaLoaded = true;
-      var script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.data.main_info.google_analytics_tracking_id }}';
-      document.head.appendChild(script);
-      gtag('js', new Date());
-      gtag('config', '{{ site.data.main_info.google_analytics_tracking_id }}');
-    }
-
-    if ('requestIdleCallback' in window) {
-      window.addEventListener('load', function() {
-        requestIdleCallback(loadAnalytics, { timeout: 3000 });
-      }, { once: true });
-    } else {
-      window.addEventListener('load', loadAnalytics, { once: true });
-    }
-  </script>
-  <!-- End Google Analytics -->
   {% endif %}
-
-
   <!-- do not remove -->
   <span id="62cd7b7da1aff3196fdc26b60e396df9"></span>
 

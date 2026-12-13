@@ -1,120 +1,76 @@
 ---
-layout: default
-title: CHARM Lab and Research
+layout: lab
+portfolio: true
+title: CHARM Lab | Inspect & Correct
 permalink: /research/
 nav: research
-description: "The Collaborative Human-AI Reasoning Machines (CHARM) Lab at the University of Waterloo, led by Amir H. Karimi: vision, publications, people, and how to join."
+lab_home: true
+show_blog: false
 ---
-<!-- ========== GROUP ========== -->
-<div class="docs-section" id="group">
-  <h4 class="sparkle-trigger"><span class="sparkle-title">✨About the lab✨</span> <span class="sparkle-hint">👈🏼 click me</span></h4>
-  <div class="group-intro">
-    <p>
-      As AI systems become increasingly embedded in high-stakes domains such as healthcare, education, finance, and transportation, ensuring their reliability, transparency, and adaptability is critical.
-    </p>
-    <p>
-      The <em>vision</em> of the <b>Collaborative Human-AI Reasoning Machines (✨CHARM✨) Lab</b> is to enable trustworthy human-AI ecosystems, where AI systems can be understood, influenced, and improved over time.
-    </p>
-    <p>
-      Our <em>mission</em> is to develop principled methods for trustworthy human-AI systems with three core capabilities:
-    </p>
-    <ul>
-      <li><b>Understand</b> — Reveal how AI systems represent, reason, and make decisions.</li>
-      <li><b>Intervene</b> — Enable people to question, contest, correct, and redirect AI decisions.</li>
-      <li><b>Evolve</b> — Build human-AI ecosystems that learn from feedback, adapt over time, and improve collective outcomes.</li>
+{% assign publications = site.data.publications %}
+<section class="hero lab" id="group">
+  <div>
+    <h1>CHARM Lab</h1>
+    <p class="byline">Led by <a href="{{ site.personal_url }}/">Amir-Hossein Karimi</a></p>
+    <p>{{ site.data.lab.pitch }}</p>
+    <p class="tagline">{{ site.data.lab.tagline }}</p>
+    {% include lab_questions.html %}
+    <div class="actions"><a class="pill" href="#manifesto">Manifesto ↓</a><a href="#people">People ↓</a><a href="#publications">Publications ↓</a>{% if page.show_blog %}<a href="#blog">Blog ↓</a>{% endif %}</div>
+  </div>
+  {% include spiral.html %}
+</section>
+<section id="manifesto">
+  <h2>Why CHARM Lab exists</h2>
+  <div class="manifesto-intro">
+    <div>
+      <p>Adoption rests on trust. We can judge for ourselves whether a system works as intended, or we can delegate that judgment to people we trust.</p>
+      <p>When we board a plane, few of us inspect it ourselves. We rely on aviation regulators to set and enforce safety standards, and on the crew to respond if something goes wrong.</p>
+      <p>AI is an engineered system. Like all engineered systems, it will sometimes fail. To earn our trust, it must work as intended and, when it fails, fail gracefully so we can recover.</p>
+    </div>
+    {% include capability_gap.html %}
+  </div>
+  <div id="projects">
+    <h2>Inspect &amp; Correct</h2>
+    <div class="grid">
+      {% for pillar in site.data.lab.pillars %}
+        <div id="{{ pillar.name | downcase }}">
+          <h3>{{ pillar.name }}</h3>
+          <p>{{ pillar.description }}</p>
+          <ul>
+            {% for example in pillar.examples %}
+              {% assign work = publications.papers | where: "project_id", example | first %}
+              <li>
+                {% if work.paper_pdf != empty %}<a href="{{ work.paper_pdf }}">{{ work.project_label }} ↗</a>{% else %}{{ work.project_label }}{% endif %}
+                <span>{{ work.venue }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+    <h3>Other past work</h3>
+    <ul class="other-projects">
+      {% for work in publications.papers %}
+        {% if work.other_project %}
+          <li><a href="{{ work.paper_pdf }}">{{ work.other_project }} ↗</a></li>
+        {% endif %}
+      {% endfor %}
     </ul>
-    <p>
-      Our work draws on tools from <u>causal reasoning</u>, <u>explainable AI</u>, <u>neuro-symbolic learning</u>, and <u>human-AI interaction</u>, and spans disciplines including <u>cognitive science</u>, <u>social sciences</u>, and <u>multi-agent systems</u>.
-    </p>
   </div>
-
-  
-
-</div>
-
-
-
-<!-- ========== PUBLICATIONS ========== -->
-<div class="docs-section publications-section" id="publications">
-  <h4>Publications</h4>
-  <p>
-    Dr. Karimi's scholarly contributions have been showcased almost exclusively at top-tier AI and ML venues including <b>NeurIPS, ICML, AAAI, AISTATS, ACM FAccT,</b> and <b>ACM AIES</b>. He has authored influential publications such as a comprehensive survey paper in the prestigious <b>ACM Computing Surveys</b> and <b>Trends in Cognitive Sciences</b>, holds a patent, and is a contributing author of a book chapter.
-
-    Dr. Karimi’s work on algorithmic recourse has notably elevated its prominence in responsible AI research, with its presence growing from almost none to hundreds on Google Scholar in just five years; algorithmic recourse is now a mandatory criterion in key sectors, including <a href="https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592" target="_blank">Canada’s Treasury Board Directive on Automated Decision-Making</a>.
-
-    Several of Dr. Karimi's papers have received over 100 citations each. Dedicated to knowledge mobilization and reproducibility, his <a href="https://github.com/charmlab" target="_blank">open-source code</a> has garnered over 100 GitHub stars.
-
-    To learn more about algorithmic recourse, <a href="https://algorithmicrecourse.com/" target="_blank">visit this website</a>.
-  </p>
-  <div class="publication-meta-row">
-    <p>Most recent publications are available on <a href="https://scholar.google.com/citations?user=umI56k0AAAAJ&hl=en" target="_blank">Google Scholar</a>.<br/>
-      <sup>‡</sup> indicates equal contribution.
-    </p>
-    <div class="publication-view-switch" role="group" aria-label="Publication grouping">
-      <button class="publication-view-button active" type="button" data-publication-view-button="pillars">By pillar</button>
-      <button class="publication-view-button" type="button" data-publication-view-button="topics">By topic</button>
-    </div>
+  {% assign wise = publications.papers | where: "project_id", "wise-machines" | first %}
+  <h3>Exploratory work</h3>
+  <p>We’re exploring <a href="{{ wise.paper_pdf }}">metacognition</a> and self-correction. Can a model recognize when its reasoning goes wrong and revise its answer? We’re also exploring continual learning, including how a model can learn from new examples without losing what it already knows.</p>
+</section>
+<section id="people">
+  <div class="heading"><h2>People</h2></div>
+  <div class="controls">
+    <button aria-controls="group-current" aria-pressed="true">Current members</button>
+    <button aria-controls="group-alumni" aria-pressed="false">Alumni</button>
+    <button aria-controls="group-mentees" aria-pressed="false">Past mentees</button>
   </div>
-
-  <!-- TODO: add transition to hover, add oral/spotlight, add images to card, grid for buttons, add tl;dr -->
-
-  <div class="publication-browser" data-publication-browser>
-    <div class="publication-view active" data-publication-view="pillars">
-      <ul class="tab-nav">
-        {% for category in site.data.publications.pillar_categories %}
-          <li><div class="button {% if forloop.first %}active{% endif %}" data-ref="#{{ category.id }}">{{ category.name }}</div></li>
-        {% endfor %}
-      </ul>
-
-      <div class="tab-content">
-        {% for category in site.data.publications.pillar_categories %}
-          <div class="tab-pane {% if forloop.first %}active{% endif %}" id="{{ category.id }}">
-            {% assign filtered_papers = site.data.publications.papers | where_exp: "paper", "paper.pillars contains category.name" %}
-            {% for paper in filtered_papers %}
-              {% include paper_card.html paper=paper %}
-            {% endfor %}
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="publication-view" data-publication-view="topics">
-      <ul class="tab-nav">
-        {% for category in site.data.publications.topic_categories %}
-          <li><div class="button {% if forloop.first %}active{% endif %}" data-ref="#{{ category.id }}">{{ category.name }}</div></li>
-        {% endfor %}
-      </ul>
-
-      <div class="tab-content">
-        {% for category in site.data.publications.topic_categories %}
-          <div class="tab-pane {% if forloop.first %}active{% endif %}" id="{{ category.id }}">
-            {% assign filtered_papers = site.data.publications.papers | where_exp: "paper", "paper.topics contains category.name" %}
-            {% for paper in filtered_papers %}
-              {% include paper_card.html paper=paper %}
-            {% endfor %}
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ========== PEOPLE ========== -->
-<div class="docs-section" id="people">
-  <h4>People</h4>
-
-  <ul class="tab-nav group-tabs">
-    <li><div class="button active" data-ref="#group-current">Current Members</div></li>
-    <li><div class="button" data-ref="#group-alumni">✨CHARM Lab✨ Alumni</div></li>
-    <li><div class="button" data-ref="#group-mentees">Past Mentees</div></li>
-  </ul>
-
-  <div class="tab-content">
-    <div class="tab-pane active" id="group-current">
+    <div class="tab-pane" id="group-current">
       <div class="members-columns members-animate current-members">
         <div class="members-card student-card student--pi">
-          <!-- <img class="profile-pic" src={{ "/assets/profile-pics/shiraz.png" | prepend: site.baseurl }} alt="Amir-Hossein Karimi"> -->
-          <!-- <img class="profile-pic" src={{ "/assets/profile-pics/tmls.jpeg" | prepend: site.baseurl }} alt="Amir-Hossein Karimi"> -->
           <img class="profile-pic" src={{ "/assets/profile-pics/toronto.png" | prepend: site.baseurl }} alt="Amir-Hossein Karimi" width="1024" height="1024" loading="lazy" decoding="async">
           <p class="name">Amir-Hossein Karimi</p>
           <p class="title">Principal Investigator (PI)</p>
@@ -125,10 +81,15 @@ description: "The Collaborative Human-AI Reasoning Machines (CHARM) Lab at the U
         {% for member in site.data.group.members %}
           {% include member_card.html person=member %}
         {% endfor %}
+        <a class="members-card join-card" href="#join" aria-label="You — Join us">
+          <span class="initials" aria-hidden="true"><i class="fa fa-user"></i></span>
+          <span class="name">You</span>
+          <span class="title">Join us ↓</span>
+        </a>
       </div>
     </div>
 
-    <div class="tab-pane" id="group-alumni">
+    <div class="tab-pane" hidden id="group-alumni">
       <div class="members-columns members-animate">
         {% for alumni in site.data.group.alumni %}
           {% include member_card.html person=alumni %}
@@ -136,37 +97,57 @@ description: "The Collaborative Human-AI Reasoning Machines (CHARM) Lab at the U
       </div>
     </div>
 
-    <div class="tab-pane" id="group-mentees">
+    <div class="tab-pane" hidden id="group-mentees">
       <div class="members-columns members-animate">
         {% for mentee in site.data.group.mentee %}
           {% include member_card.html person=mentee %}
         {% endfor %}
       </div>
     </div>
+</section>
+<section id="join" class="split" tabindex="-1">
+  <h2>Join us</h2>
+  <div>
+    <p><strong>A research lab produces two things: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7532453622513647616/">research</a> and <a href="https://www.linkedin.com/posts/amirhkarimi_a-research-lab-produces-two-things-research-share-7492603337192878082-9Iwf">researchers</a>.</strong></p>
+    <p>In <a href="#inspect">Inspect</a>, we study how AI systems reach decisions and how to check them. In <a href="#correct">Correct</a>, we study what people can do when a decision goes wrong.</p>
+    <p>We learn together at weekly Tea Talks and at Cake Talks once a term. Our research connects <strong>theory and practice</strong> through foundational questions with real-world consequences.</p>
+    <p>We welcome exceptional, highly motivated students and visitors at the bachelor’s, master’s, doctoral and postdoctoral levels. If these questions fit your interests and your background in machine learning, computer science or a related field, please <a href="https://forms.gle/yqLBPJb6Gok4J1jv8"><strong>fill out this form</strong></a>.</p>
   </div>
-</div>
-
-
-<!-- ========== JOIN ========== -->
-<div class="docs-section" id="join">
-  <h4>Join us</h4>
-  <div class="row prospective-students-block">
-    <div class="twelve columns">
-      <h5>Prospective Students</h5>
-      <p>
-        The lab is always on the lookout for
-        <span class="award">exceptional</span> and
-        <span class="award">highly motivated</span>
-        students/visitors <em>across all levels</em> (bachelor's, master's, doctoral, postdoctoral).
-
-        Our research sits at the intersection of <b>theory and practice</b>, focusing on foundational questions motivated by real-world impact.
-        <!-- —particularly in <u>explainable AI</u>, <u>algorithmic recourse</u>, <u>neuro-symbolic systems</u>, and <u>machine metacognition</u>. -->
-
-        If this direction resonates with your interests and background in
-        <u>machine learning</u>, <u>computer science</u>, or <u>related fields</u>,
-        please fill out
-        <a class="inline-cta" href="https://forms.gle/yqLBPJb6Gok4J1jv8" target="_blank" rel="noopener noreferrer">fill out this form</a>.
-      </p>
-    </div>
+</section>
+<section id="publications">
+  <div class="heading">
+    <h2>Publications</h2>
+    <input type="search" placeholder="Search publications…" aria-label="Search publications">
   </div>
-</div>
+  <div class="controls pillars" role="group" aria-label="Publication categories">
+    {% for category in publications.pillar_categories %}
+      <button type="button" value="{{ category.name }}" aria-pressed="{{ forloop.first }}">{{ category.name }}</button>
+    {% endfor %}
+    <a href="{{ site.data.main_info.google_scholar }}">Google Scholar ↗</a>
+  </div>
+  {% assign selected = publications.papers | where_exp: "paper", "paper.pillars contains 'Selected'" %}
+  <div class="meta">
+    <span role="status">{{ selected.size }} publications</span>
+    <button type="button" id="show-all">Show all {{ publications.papers.size }}</button>
+    <span>‡ indicates equal contribution</span>
+  </div>
+  {% for paper in publications.papers %}
+    {% include paper_card.html paper=paper %}
+  {% endfor %}
+</section>
+{% if page.show_blog %}
+<section id="blog" class="split">
+  <h2>Lab blog</h2>
+  <div>
+    {% for post in site.posts %}
+      <h3><a href="{{ post.url }}">{{ post.title }} →</a></h3>
+      {% assign source_paper = publications.papers | where: "post", post.slug | first %}
+      {% if source_paper.tldr %}
+        {% include tldr.html paper=source_paper %}
+      {% else %}
+        <p>{{ post.description }}</p>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

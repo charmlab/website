@@ -1,0 +1,8 @@
+<div class="lab-questions">
+  {% for pillar in site.data.lab.pillars %}
+    <a href="{{ site.lab_path }}#{{ pillar.name | downcase }}">
+      <strong>{{ pillar.name }} <span aria-hidden="true">↓</span></strong>
+      {{ pillar.question }}
+    </a>
+  {% endfor %}
+</div>

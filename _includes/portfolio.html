@@ -1,0 +1,38 @@
+{% assign info = site.data.main_info %}
+<div class="wrap" id="top">
+  <header>
+    <a class="brand" href="{{ site.personal_url }}/">
+      <svg viewBox="-20 -20 40 40" aria-hidden="true">
+        {% for i in (1..12) %}<ellipse rx="6" ry="18" transform="rotate({{ i | times: 15 }})"/>{% endfor %}
+      </svg>
+      {{ info.name }}
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu <i class="fa fa-bars"></i></button>
+    <nav id="nav">
+      <a href="{{ site.personal_url }}/" {% unless page.nav %}aria-current="page"{% endunless %}>Home</a>
+      <a href="{{ site.lab_path }}" {% if page.nav %}aria-current="page"{% endif %}>Research</a>
+      <a href="https://teaching.amirhkarimi.com">Teaching ↗</a>
+      <a href="{{ site.personal_url }}/#writing">Strategic Guidance</a>
+      <a class="pill outline" href="mailto:amirhkarimi@gmail.com">Contact <i class="fa fa-envelope-o"></i></a>
+    </nav>
+  </header>
+  <main>
+    {% if page.collection == "posts" %}
+      <section class="post" id="post">
+        <a href="{{ site.lab_path }}#publications">← Publications</a>
+        <h1>{{ page.title | escape }}</h1>
+        {% assign source_paper = site.data.publications.papers | where: "post", page.slug | first %}
+        {% include tldr.html paper=source_paper %}
+        {{ content }}
+      </section>
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </main>
+  <footer>
+    {% if page.lab_home %}<p class="lab-expansion">CHARM Lab · Collaborative Human-AI Reasoning Machines</p>{% endif %}
+    <span>© {{ site.time | date: "%Y" }} {{ info.name }}</span>
+    {% include socials.html %}
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>

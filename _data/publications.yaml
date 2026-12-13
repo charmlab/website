@@ -1,12 +1,10 @@
 pillar_categories:
   - name: "Selected"
     id: "papers-selected"
-  - name: "Understand"
-    id: "papers-understand"
-  - name: "Intervene"
-    id: "papers-intervene"
-  - name: "Evolve"
-    id: "papers-Evolve"
+  - name: "Inspect"
+    id: "papers-inspect"
+  - name: "Correct"
+    id: "papers-correct"
 
 topic_categories:
   - name: "Explainable AI"
@@ -30,296 +28,341 @@ papers:
 
   - title: "Mean Flows as Controllable Priors for Solving Inverse Problems"
     authors: "Abdelaal, Du, <u><b>Karimi</b></u>"
-    venue: "NeurIPS Workshop on Beyond Next Token Prediction"
-    pillars: ["Selected", "Understand"]
+    venue: "NeurIPS Workshop on Beyond Next Token Prediction, 2026"
+    pillars: ["Selected"]
     topics: ["Other"]
     lab_members: ["Ahmed Abdelaal", "Xianda Du"]
     paper_pdf: "https://openreview.net/forum?id=fFaia8AlUm"
+    tldr: "A pretrained MeanFlow model can help reconstruct an image from incomplete measurements without retraining the model for each inverse problem."
     banner: new!
 
   - title: "RecourseBench: A Modular Framework for Reproducible Algorithmic Recourse Evaluation"
     authors: "Khotanlou, Ahmed, Tan, Abdelaal, <u><b>Karimi</b></u>"
     venue: "arXiv preprint arXiv:2606.16113"
-    pillars: ["Selected", "Intervene"]
+    pillars: ["Selected", "Correct"]
     topics: ["Algorithmic Recourse", "Evaluation & Benchmarks"]
     lab_members: ["Zahra Khotanlou", "Hashir Ahmed", "Ahmed Abdelaal", "Chenghao Tan"]
     paper_pdf: "https://arxiv.org/abs/2606.16113"
-    acceptance_rate:
-    tldr: RecourseBench provides a modular, reproducible, and interactive benchmark for evaluating algorithmic recourse methods
+    tldr: "RecourseBench lets researchers compare methods for reversing unfavorable decisions under the same conditions and reproduce each other’s tests."
     banner: new!
 
   - title: "A Unified Perturbation Framework for Analyzing Leaderboard Stability and Manipulation"
     authors: "Oyarhoseini, Lin, <u><b>Karimi</b></u>"
     venue: "NeurIPS 2026"
-    pillars: ["Selected", "Understand"]
+    pillars: ["Selected", "Inspect"]
+    project_id: leaderboard
+    project_label: Testing the stability of LLM leaderboards
     topics: ["Evaluation & Benchmarks"]
     lab_members: ["Hosna Oyarhoseini"]
     paper_pdf: "https://arxiv.org/abs/2605.15761"
-    acceptance_rate:
-    tldr: A perturbation framework for auditing and stress-testing the robustness of pairwise-comparison leaderboards
+    acceptance_rate: "25.7%"
+    metric_source: "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/"
+    tldr: "We found that targeted changes to fewer than 1% of head-to-head comparisons can change which model ranks first."
     banner: new!
 
   - title: "Metacognition Should Be the Scientific Framework for Bounded and Effective Self-Governance in Generative AI"
     authors: "Ji, Grossmann, <u><b>Karimi</b></u>"
     venue: "arXiv preprint arXiv:2605.23981"
-    pillars: ["Evolve"]
+    pillars: []
     topics: ["Metacognition"]
     paper_pdf: "https://arxiv.org/abs/2605.23981"
-    acceptance_rate:
-    tldr: Metacognition offers a framework for bounded and effective self-governance in generative AI systems
+    tldr: "We propose studying how generative AI can monitor its own reasoning and recognize when to ask for help."
     banner: new!
 
   - title: "Beyond Explainable AI (XAI): An Overdue Paradigm Shift and Post-XAI Research Directions"
     authors: "Afroogh, ..., <u><b>Karimi</b></u>, ..."
     venue: "arXiv preprint arXiv:2602.24176"
-    pillars: ["Understand"]
+    pillars: ["Inspect"]
     topics: ["Explainable AI"]
     paper_pdf: "https://arxiv.org/pdf/2602.24176"
-    acceptance_rate:
-    tldr: a cross-disciplinary research agenda for moving beyond current explainable AI paradigms toward post-XAI directions
+    tldr: "We outline research questions that go beyond explaining a model’s output, including how people can act on what they learn."
     banner: new!
 
   - title: "How social context shapes value-related content in Large Language Model outputs"
     authors: "Ghorbansabagh, <u><b>Karimi</b></u>, Grossmann"
     venue: "COLM 2026"
-    pillars: ["Understand"]
+    pillars: ["Inspect"]
+    project_id: values
+    project_label: Inferring values across language models
     topics: ["Other"]
     lab_members: ["Maryam Ghorbansabagh"]
     paper_pdf: "https://openreview.net/pdf?id=LL5BPovO1v"
-    acceptance_rate:
-    tldr:
+    acceptance_rate: "29.1%"
+    metric_source: "https://minjiazhang.github.io/publication.html"
+    tldr: "We test whether changing the social setting of a prompt changes which values readers can identify in a language model’s response."
     banner: new!
 
   - title: "Explainable AI is Causality in Disguise"
     authors: "<u><b>Karimi</b></u>"
     venue: EurIPS Theory of XAI Workshop, 2025
-    pillars: ["Selected", "Understand"]
+    pillars: ["Selected", "Inspect"]
+    project_id: xai-causality
+    project_label: Explainable AI is Causality in Disguise
     topics: ["Explainable AI", "Causal Reasoning"]
-    paper_pdf: ""
-    acceptance_rate:
-    tldr: Solving XAI requires us to make explicit our causal assumptions of the world
+    paper_pdf: "https://arxiv.org/abs/2603.28597"
+    tldr: "An explanation depends on what we assume causes what. Making those assumptions explicit lets us examine whether the explanation holds."
 
   - title: "Your Recourse, My Loss? Algorithmic Recourse under Shared Constraints"
     authors: "Khotanlou, Larson, <u><b>Karimi</b></u>"
     venue: ACM FAccT 2026
-    pillars: ["Selected", "Intervene"]
+    pillars: ["Selected", "Correct"]
+    project_id: shared-constraints
+    project_label: Recourse under shared constraints
     topics: ["Algorithmic Recourse"]
     lab_members: ["Zahra Khotanlou"]
     paper_pdf: "https://arxiv.org/abs/2508.11070"
-    acceptance_rate:
-    tldr: Providing recourse to any one individual affects what recourse can be provided to other individuals
+    acceptance_rate: "33%"
+    metric_source: "https://facct-blog.github.io/2026-06-22/review-process"
+    post: shared-constraints
+    tldr: "When people compete for limited places, advice that works for one person can fail if everyone follows it."
 
   - title: "Imagining and building wise machines: The centrality of AI metacognition"
     authors: "Johnson, <u><b>Karimi</b></u>, Bengio, Chater, Gerstenberg, Larson, Levine, Mitchell, Rahwan, Schölkopf, Grossmann"
     venue: Trends in Cognitive Sciences
-    pillars: ["Selected", "Evolve"]
+    pillars: ["Selected"]
+    project_id: wise-machines
+    project_label: Imagining and building wise machines
     topics: ["Metacognition"]
     paper_pdf: "https://arxiv.org/abs/2411.02478"
-    impact_factor: "17.2"
-    tldr: AI systems should integrate metacognitive strategies to enhance robustness, explainability, cooperation, and safety in complex real-world scenarios
+    impact_factor: "20.3"
+    metric_source: "https://www.ooir.org/j.php?issn=1364-6613"
+    impact_year: 2025
+    tldr: "We argue that AI systems need to recognize the limits of their own reasoning to make better decisions with people."
 
   - title: "Temporal Convolutional Transformer for EEG Based Motor Imagery Decoding"
     authors: "Altaheri, Karray, <u><b>Karimi</b></u>"
-    venue: Nature Scientific Reports
-    pillars: ["Selected", "Evolve"]
+    venue: Scientific Reports
+    pillars: ["Selected"]
+    other_project: Decoding imagined movements from EEG signals
     topics: ["AI for Social Good"]
     lab_members: ["Hamdi Altaheri"]
-    paper_pdf: "https://arxiv.org/abs/2508.11070"
-    impact_factor: "3.9"
-    tldr: TCFormer leverages CNNs, transformers, and temporal convolutions to decode EEG motor imagery, significantly outperforming existing BCI approaches
+    paper_pdf: "https://www.nature.com/articles/s41598-025-16219-7"
+    impact_factor: "4.9"
+    metric_source: "https://www.nature.com/srep/about"
+    impact_year: 2025
+    tldr: "TCFormer combines convolution and attention to identify which movement a person imagines from their EEG signals."
 
 
   - title: "Prospector Heads: Generalized Feature Attribution for Large Models & Data"
     authors: "Machiraju, Derry, Desai, Guha, <u><b>Karimi</b></u>, Zou, Altman, Ré, Mallick"
     venue: "ICML 2024"
-    pillars: ["Understand"]
+    pillars: ["Inspect"]
+    project_id: prospector
+    project_label: Prospector heads for feature attribution
     topics: ["Explainable AI"]
     paper_pdf: "https://proceedings.mlr.press/v235/machiraju24a.html"
     acceptance_rate: "27.5%"
-    tldr: 
+    metric_source: "https://csconfstats.xoveexu.com/conferences/icml/2024/"
+    tldr: "Prospector heads locate the parts of an input that matter for classification, even with few examples and many features."
 
   - title: "Causal Adversarial Perturbations for Individual Fairness and Robustness in Heterogeneous Data Spaces"
     authors: "Ehyaei, Mohammadi, <u><b>Karimi</b></u>, Samadi, Farnadi"
-    venue: "AAAI 2023"
-    pillars: ["Intervene"]
+    venue: "AAAI 2024"
+    pillars: ["Correct"]
+    project_id: causal-perturbations
+    project_label: Causal adversarial perturbations
     topics: ["Causal Reasoning"]
     paper_pdf: "https://ojs.aaai.org/index.php/AAAI/article/view/29070"
     acceptance_rate: "23.7%"
-    tldr: 
+    metric_source: "https://csconfstats.xoveexu.com/conferences/aaai/2024/"
+    tldr: "We use causal models to test whether a prediction stays consistent across meaningful changes to a person’s data, including changes to sensitive attributes."
 
   - title: "On the Relationship Between Explanation and Prediction: A Causal View"
     authors: "<u><b>Karimi</b></u>, Muandet, Kornblith, Schölkopf, Kim"
     venue: "ICML 2023"
-    pillars: ["Selected", "Understand"]
+    pillars: ["Selected", "Inspect"]
     topics: ["Explainable AI", "Causal Reasoning"]
     paper_pdf: "https://proceedings.mlr.press/v202/karimi23a.html"
     slides: "/assets/slides/causalxai.pdf"
     acceptance_rate: "27.9%"
-    tldr: do explanations actually explain the predictions? yes, among other things....
+    metric_source: "https://csconfstats.xoveexu.com/conferences/icml/2023/"
+    tldr: "We use causal tests to separate how much an explanation depends on a prediction from how much it depends on other factors, such as training data."
 
   - title: "On Data Manifolds Entailed by Structural Causal Models"
     authors: "Dominguez-Olmedo, <u><b>Karimi</b></u>, Arvanitidis, Schölkopf"
     venue: "ICML 2023"
-    pillars: ["Understand"]
+    pillars: ["Inspect"]
     topics: ["Causal Reasoning"]
     paper_pdf: "https://proceedings.mlr.press/v202/dominguez-olmedo23a.html"
     acceptance_rate: "27.9%"
-    tldr: 
+    metric_source: "https://csconfstats.xoveexu.com/conferences/icml/2023/"
+    tldr: "A causal model describes which combinations of features are possible and how far a proposed change moves someone along that surface."
 
   - title: "Robustness Implies Fairness in Causal Algorithmic Recourse"
     authors: "Ehyaei, <u><b>Karimi</b></u>, Schölkopf, Maghsudi"
     venue: "ACM FAccT 2023"
-    pillars: ["Intervene"]
+    pillars: ["Correct"]
     topics: ["Causal Reasoning", "Algorithmic Recourse"]
     paper_pdf: "https://dl.acm.org/doi/abs/10.1145/3593013.3594057"
     acceptance_rate: "24.6%"
-    tldr: as the title says...
+    metric_source: "https://steviechancellor.com/wp-content/uploads/2024/03/Chancellor_CV-March-2024.pdf#page=2"
+    tldr: "Under a causal measure of similarity, making recommendations robust to small changes can also ensure similar people receive similar advice."
 
   - title: "On the Robustness of Causal Algorithmic Recourse"
     authors: "Dominguez-Olmedo, <u><b>Karimi</b></u>, Schölkopf"
     venue: "ICML 2022"
-    pillars: ["Intervene"]
+    pillars: ["Correct"]
     topics: ["Causal Reasoning", "Algorithmic Recourse"]
     paper_pdf: "https://proceedings.mlr.press/v162/dominguez-olmedo22a.html"
     acceptance_rate: "21.9%"
-    tldr: robustness of recourse is separate from robustness of prediction
+    metric_source: "https://csconfstats.xoveexu.com/conferences/icml/2022/"
+    tldr: "A model can make stable predictions while the actions it recommends fail after small changes to a person’s circumstances."
 
   - title: "On the Fairness of Causal Algorithmic Recourse"
     authors: "von Kügelgen, <u><b>Karimi</b></u>, Bhatt, Valera, Weller, Schölkopf"
     venue: "AAAI 2022"
-    pillars: ["Intervene"]
+    pillars: ["Correct"]
+    project_id: recourse-fairness
+    project_label: Fairness in causal recourse
     topics: ["Causal Reasoning", "Algorithmic Recourse"]
     paper_pdf: "https://ojs.aaai.org/index.php/AAAI/article/view/21192"
     acceptance_rate: "15.0%"
-    tldr: fairness of recourse is separate from fairness of prediction
+    metric_source: "https://csconfstats.xoveexu.com/conferences/aaai/2022/"
+    tldr: "A classifier can treat groups fairly by standard prediction metrics while one group still faces higher costs to reverse a decision."
 
   - title: "A Survey of Algorithmic Recourse: Contrastive Explanations & Consequential Recommendations"
     authors: "<u><b>Karimi</b></u>, Barthe, Schölkopf, Valera"
     venue: "ACM Computing Surveys 2022"
-    pillars: ["Selected", "Intervene"]
+    pillars: ["Selected", "Correct"]
     topics: ["Causal Reasoning", "Algorithmic Recourse"]
     paper_pdf: "https://dl.acm.org/doi/full/10.1145/3527848"
-    impact_factor: "24.0"
-    tldr: definitions, formulations, solutions, and prospects for recourse research
+    impact_factor: "30.4"
+    metric_source: "https://ooir.org/j.php?issn=0360-0300"
+    impact_year: 2025
+    tldr: "We compare ways to explain an unfavorable decision and identify actions a person can take to change it."
 
   - title: "Algorithmic Recourse under Imperfect Causal Knowledge: a Probabilistic Approach"
     authors: "<u><b>Karimi</b></u><sup>‡</sup>, von Kügelgen<sup>‡</sup>, Schölkopf, Valera"
     venue: "NeurIPS 2020"
-    pillars: ["Intervene"]
+    pillars: ["Correct"]
     topics: ["Causal Reasoning", "Algorithmic Recourse"]
     paper_pdf: "https://proceedings.neurips.cc/paper/2020/file/02a3c7fb3f489288ae6942498498db20-Paper.pdf"
     code: "https://github.com/charmlab/recourse"
     video: "https://www.youtube.com/watch?v=NBsS_KC23bE&ab_channel=Amir-HosseinKarimi"
-    acceptance_rate: "20.1%"
-    tldr: causal assumptions are rarely available; instead generate recourse probabilistically
+    acceptance_rate: "20%"
+    metric_source: "https://neurips.cc/media/Press/NeurIPS_2020-Fact_Sheet.pdf"
+    tldr: "When we are unsure how actions affect outcomes, we can estimate the probability that a proposed action will work."
 
   - title: "Algorithmic Recourse: from Counterfactual Explanations to Interventions"
     authors: "<u><b>Karimi</b></u>, Schölkopf, Valera"
     venue: "ACM FAccT 2021"
-    pillars: ["Intervene"]
+    pillars: ["Correct"]
+    project_id: recourse-interventions
+    project_label: From counterfactuals to interventions
     topics: ["Causal Reasoning", "Algorithmic Recourse"]
     paper_pdf: "https://dl.acm.org/doi/10.1145/3442188.3445899"
     code: "https://github.com/charmlab/recourse"
     video: "https://www.youtube.com/watch?v=3ngjeesGePU&ab_channel=Amir-HosseinKarimi"
     acceptance_rate: "25.0%"
-    tldr: real-world causal assumptions are needed for counterfactual explanations & recourse
+    metric_source: "https://facctconference.org/2021/welcome.html"
+    tldr: "Knowing which features would change a prediction is only a first step. An action can change several features at once."
 
   - title: "Scaling Guarantees for Nearest Counterfactual Explanations"
     authors: "Mohammadi, <u><b>Karimi</b></u>, Barthe, Valera"
     venue: "ACM AIES 2021"
-    pillars: ["Intervene"]
+    pillars: ["Correct"]
     topics: ["Explainable AI", "Algorithmic Recourse"]
     paper_pdf: "https://dl.acm.org/doi/10.1145/3461702.3462514"
     acceptance_rate: "38.0%"
-    tldr: generate optimal counterfactual explanations using mixed-integer linear programs
+    metric_source: "https://sigai.acm.org/static/aimatters/7-4/AIMatters-7-4-03-Dennis.pdf#page=2"
+    tldr: "Mixed-integer optimization can find the nearest change that reverses a prediction and certify how close the solution is to optimal."
 
   - title: "Model-Agnostic Counterfactual Explanations for Consequential Decisions"
     authors: "<u><b>Karimi</b></u>, Barthe, Valera"
-    venue: "AISTATS 2019"
-    pillars: ["Intervene"]
+    venue: "AISTATS 2020"
+    pillars: ["Correct"]
     topics: ["Explainable AI", "Algorithmic Recourse"]
     paper_pdf: "https://proceedings.mlr.press/v108/karimi20a.html"
     code: "https://github.com/charmlab/mace"
     video: "https://www.youtube.com/watch?v=g7OeXoW4OeU&ab_channel=Amir-HosseinKarimi"
-    acceptance_rate: "32.4%"
-    tldr: generate optimal counterfactual explanations using satisfiability solvers
+    tldr: "MACE turns the search for a different prediction into a logic problem that a solver can tackle across several model types."
 
   - title: "Distance Correlation Autoencoder"
     authors: "Wang, <u><b>Karimi</b></u>, Ghodsi"
     venue: "IJCNN 2018"
-    pillars: ["Understand"]
+    pillars: []
+    other_project: Distance correlation autoencoders
     topics: ["Other"]
     paper_pdf: "https://ieeexplore.ieee.org/document/8489291"
-    acceptance_rate: "22.7%"
-    tldr: 
+    tldr: "We use distance correlation to study how an autoencoder represents dependencies in compressed data."
 
   - title: "FEELS: a Full-Spectrum Enhanced Emotion Learning System for Assisting People with Autism Spectrum Disorder"
     authors: "<u><b>Karimi</b></u>, Boroomand, Pfisterer, Wong"
     venue: "CVIS 2018"
-    pillars: ["Evolve"]
+    pillars: []
+    other_project: FEELS for emotion learning
     topics: ["AI for Social Good"]
     paper_pdf: "https://openjournals.uwaterloo.ca/index.php/vsl/article/view/335"
-    acceptance_rate: "40.0%"
-    tldr: 
+    tldr: "FEELS explores how a computer-based learning tool can help autistic people practice recognizing emotions."
 
   - title: "SRP: Efficient class-aware embedding learning for large-scale data via supervised random projections"
     authors: "<u><b>Karimi</b></u>, Wong, Ghodsi"
     venue: "arXiv"
-    pillars: ["Understand"]
+    pillars: []
+    other_project: Supervised random projections
     topics: ["Random Projections"]
     paper_pdf: "https://arxiv.org/pdf/1811.03166"
-    tldr: 
+    tldr: "Supervised random projections use class labels to compress large datasets while preserving distinctions between classes."
 
   - title: "Ensembles of Random Projections for Nonlinear Dimensionality Reduction"
     authors: "<u><b>Karimi</b></u>, Shafiee, Ghodsi, Wong"
     venue: "CVIS 2017"
-    pillars: ["Understand"]
+    pillars: []
+    other_project: Random projection ensembles
     topics: ["Random Projections"]
     paper_pdf: "https://openjournals.uwaterloo.ca/index.php/vsl/article/view/172"
-    acceptance_rate: "40.0%"
-    tldr: 
+    tldr: "Combining several random projections offers a way to capture nonlinear structure in fewer dimensions."
 
   - title: "Synthesizing Deep Neural Network Architectures using Biological Synaptic Strength Distributions"
     authors: "<u><b>Karimi</b></u>, Shafiee, Ghodsi, Wong"
     venue: "CCN 2017"
-    pillars: ["Evolve"]
+    pillars: []
+    other_project: Neural architectures inspired by biology
     topics: ["Random Projections"]
     paper_pdf: "https://arxiv.org/abs/1707.00081"
-    acceptance_rate: "40.0%"
-    tldr: 
+    tldr: "We explore how patterns of connection strengths in biological networks can guide the design of neural networks trained on small datasets."
 
-  - title: "Discovery Radiomics via a Mixture Sequencers for Multi-Parameter MRI"
+  - title: "Discovery Radiomics via a Mixture of Deep ConvNet Sequencers for Multi-parametric MRI Prostate Cancer Classification"
     authors: "<u><b>Karimi</b></u>, Chung, Shafiee, Khalvati, Haider, Ghodsi, Wong"
     venue: "ICIAR 2017"
-    pillars: ["Evolve"]
+    pillars: []
+    other_project: Prostate MRI classification
     topics: ["AI for Social Good"]
     paper_pdf: "https://link.springer.com/chapter/10.1007/978-3-319-59876-5_6"
-    acceptance_rate: "40.0%"
-    tldr: 
+    acceptance_rate: "54.9%"
+    metric_source: "https://link.springer.com/book/10.1007/978-3-319-59876-5"
+    tldr: "We combine neural networks that learn features from different MRI sequences to classify prostate cancer."
 
   - title: "Key-Value Memory Networks for Directly Reading Documents"
     authors: "Miller, Fisch, Dodge, <u><b>Karimi</b></u>, Bordes, Weston"
     venue: "EMNLP 2016"
-    pillars: ["Selected", "Understand"]
+    pillars: ["Selected"]
+    other_project: Key-value memory networks
     topics: ["Other"]
     paper_pdf: "https://aclanthology.org/D16-1147/"
     acceptance_rate: "24.3%"
-    tldr: use key-value pairs to efficiently retrieve and store information for improved document comprehension
+    metric_source: "https://aclanthology.org/D16-1.pdf#page=12"
+    tldr: "Key-value memory networks separate how a system finds a relevant passage from the information it retrieves to answer a question."
 
   - title: "Spatio-temporal Saliency Detection using Abstracted Fully-Connected Graphical Models"
     authors: "<u><b>Karimi</b></u>, Shafiee, Scharfenberger, BenDaya, Haider, Talukdar, Clausi, Wong"
     venue: "ICIP 2016"
-    pillars: ["Understand"]
+    pillars: []
+    other_project: Video saliency detection
     topics: ["Other"]
     paper_pdf: "https://ieeexplore.ieee.org/document/7532446"
-    acceptance_rate: "40.0%"
-    tldr: 
+    acceptance_rate: "≈45%"
+    metric_source: "https://www.2016.ieeeicip.org/ICIP%202016/www2.securecms.com/ICIP2016/Accepted.html"
+    tldr: "We model relationships across both space and time to identify which regions of a video stand out."
 
   - title: "Automated detection and cell density assessment of keratocytes in the human corneal stroma from ultrahigh resolution optical coherence tomograms"
     authors: "<u><b>Karimi</b></u>, Wong, Bizheva"
     venue: "Biomedical Optics Express"
-    pillars: ["Evolve"]
+    pillars: []
+    other_project: Corneal cell detection
     topics: ["AI for Social Good"]
     paper_pdf: "https://opg.optica.org/boe/fulltext.cfm?uri=boe-2-10-2905"
-    impact_factor: "2.9"
-    tldr: 
+    impact_factor: "3.2"
+    metric_source: "https://www.ooir.org/j.php?issn=2156-7085"
+    impact_year: 2025
+    tldr: "An automated method locates keratocytes in high-resolution scans of the cornea and estimates how densely the cells are packed."

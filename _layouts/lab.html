@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.lab_home %}
+    {% assign title = page.title | append: " — " | append: site.data.lab.pitch %}
+    {% assign description = site.data.lab.pitch %}
+  {% else %}
+    {% assign title = page.title | append: " | CHARM Lab" %}
+    {% assign description = page.description %}
+  {% endif %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/profile-pics/toronto.png' | absolute_url }}">
+  <link rel="icon" href="/libs/icon.png">
+  <link rel="stylesheet" href="/libs/external/font-awesome-4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/libs/external/academicons-1.8.6/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/portfolio.css">
+  <script defer src="/assets/portfolio.js"></script>
+  {% include google_analytics.html %}
+</head>
+<body>
+  {% include portfolio.html %}
+</body>
+</html>

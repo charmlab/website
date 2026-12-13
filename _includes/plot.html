@@ -1,0 +1,16 @@
+<svg class="plot" viewBox="0 0 360 180" fill="none" stroke="currentColor" aria-hidden="true">
+  {% case forloop.index %}
+  {% when 1 %}
+    {% for i in (0..54) %}
+    <path d="M-10 {{ i | times: 3 | plus: 38 }} C125 {{ i | times: -3 | plus: 255 }} 220 {{ i | times: 5 | minus: 150 }} 375 {{ i | times: -3 | plus: 177 }}"/>
+    {% endfor %}
+  {% when 2 %}
+    {% for i in (0..38) %}
+    <ellipse cx="180" cy="90" rx="138" ry="49" transform="rotate({{ i | times: 3 | minus: 57 }} 180 90)"/>
+    {% endfor %}
+  {% else %}
+    {% for i in (0..39) %}
+    <path transform="translate({{ i | times: 5 | minus: 90 }} {{ i | times: -2 | plus: 40 }})" d="M-50 170 Q60 170 116 92 T203 87 T420 15"/>
+    {% endfor %}
+  {% endcase %}
+</svg>

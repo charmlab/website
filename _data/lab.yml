@@ -1,0 +1,19 @@
+pitch: "Trust in an engineered system rests on two things: someone understands how it works, and there is a way back when it fails. CHARM Lab builds both for AI."
+tagline: "Most safety work makes AI fail-safe. We make it safe to fail."
+pillars:
+  - name: Inspect
+    question: What did the system do, and should it have?
+    description: We study how AI systems reach their outputs and whether we can trust those outputs. We use causal explanations to test what shaped a decision. We also ask when we can verify a result and how reliable our evaluations are.
+    examples:
+      - leaderboard
+      - values
+      - xai-causality
+      - prospector
+  - name: Correct
+    question: When it fails, how do we get back to a good outcome?
+    description: We study how people can contest a decision and which actions can change the outcome. We call this algorithmic recourse. We also ask how to correct errors in language models and agents at a cost people can bear.
+    examples:
+      - shared-constraints
+      - causal-perturbations
+      - recourse-fairness
+      - recourse-interventions

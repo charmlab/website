@@ -13,3 +13,6 @@ collections:
 
 # Other typical Jekyll settings
 markdown: kramdown  # Default markdown engine
+
+lab_path: /research/
+permalink: /research/blog/:title/

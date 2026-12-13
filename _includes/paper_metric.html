@@ -1,0 +1,8 @@
+{% if paper.acceptance_rate or paper.impact_factor %}
+  {% capture metric %}{% if paper.acceptance_rate %}Acceptance rate {{ paper.acceptance_rate }}{% else %}Impact factor {{ paper.impact_factor }}{% if paper.impact_year %} ({{ paper.impact_year }}){% endif %}{% endif %}{% endcapture %}
+  {% if paper.metric_source and include.link %}
+    <a class="award metric" href="{{ paper.metric_source }}" title="View source">{{ metric }} ↗</a>
+  {% else %}
+    <span class="award metric">{{ metric }}</span>
+  {% endif %}
+{% endif %}

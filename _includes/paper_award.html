@@ -1,0 +1,3 @@
+{% if paper.award or paper.awards %}
+  <span class="award"><i class="fa fa-trophy" aria-hidden="true"></i> {{ paper.award | default: paper.awards | join: ", " | escape }}</span>
+{% endif %}

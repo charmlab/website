@@ -1,6 +1,6 @@
 # Amir-Hossein Karimi
 
-> Amir-Hossein Karimi is an Assistant Professor in Electrical and Computer Engineering (cross-appointed to the Cheriton School of Computer Science) at the University of Waterloo, a Vector Institute Faculty Affiliate, and holder of the O'Donovan Chair in Trustworthy AI. He leads the CHARM Lab (Collaborative Human-AI Reasoning Machines), which works on safe and trustworthy human-AI collaboration.
+> Amir-Hossein Karimi is an Assistant Professor in Electrical and Computer Engineering (cross-appointed to the Cheriton School of Computer Science) at the University of Waterloo, a Vector Institute Faculty Affiliate, and holder of the O'Donovan Chair in Trustworthy AI. He leads CHARM Lab. Its two pillars are Inspect (how AI systems reach decisions and how to check them) and Correct (how people can contest decisions and recover from failures).
 
 His research is best known for algorithmic recourse and counterfactual explanations in explainable and responsible AI, published at venues including NeurIPS, ICML, COLM, AAAI, AISTATS, ACM FAccT, and ACM AIES, and in ACM Computing Surveys. He has testified on meaningful recourse before Canada's House of Commons. Before Waterloo he worked at BlackBerry, Meta, Google Brain, and Google DeepMind; he received his PhD from ETH Zurich and the Max Planck Institute for Intelligent Systems.
 
@@ -13,13 +13,12 @@ He teaches four audiences: the public, students, leaders, and scholars. He recei
 - [Teaching: The AI Learning Map](https://teaching.amirhkarimi.com/) (free interactive ML lessons with lecture videos)
 - [CHARM Lab](https://charmlab.ca)
 
-## Writing
+## Strategic Guidance
 
-Essays on Medium (latest first):
+- [Canadian Parliamentary Appearance (video)](https://www.youtube.com/watch?v=WtP1FCMhsBE)
 
 - [Rip, Don’t Peel: Rethinking Education for an Exponential World](https://amirhkarimi.medium.com/rip-dont-peel-rethinking-education-for-an-exponential-world-48ca545faa74)
 - [Drugs, AI, and What Remains of Us](https://amirhkarimi.medium.com/drugs-ai-and-what-remains-of-us-2efa1494ecf5)
-- [Parliamentary Opening Statement](https://amirhkarimi.medium.com/parliamentary-opening-statement-0fbfe614d531)
 - [Learning to Think for Yourself in the Age of AI](https://amirhkarimi.medium.com/learning-to-think-for-yourself-in-the-age-of-ai-f783962c1c8b)
 - [Researchfluencers](https://amirhkarimi.medium.com/researchfluencers-7b1a5491e2f2)
 - [All essays on Medium](https://amirhkarimi.medium.com/)

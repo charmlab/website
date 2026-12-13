@@ -11,7 +11,7 @@
     // Desktop: the coin spans from the top of the section title to the bottom of the first paragraph,
     // and the paragraph narrows to make room. (Width and height depend on each other, so settle in a few passes.)
     const sec = el && el.closest('.docs-section'), text = el && el.parentElement.querySelector('.rt-text');
-    const title = sec && sec.querySelector('h4'), para = text && text.querySelector('p');
+    const title = sec && sec.querySelector('h2, h4'), para = text && text.querySelector('p');
     const wide = window.matchMedia('(min-width: 761px)');
     const FILL = 0.91;                       // the coin fills 91% of its square
     const fit = () => {

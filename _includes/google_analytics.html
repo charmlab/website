@@ -1,10 +1,22 @@
+{% assign measurement_id = site.data.main_info.google_analytics_tracking_id %}
+{% if measurement_id and measurement_id != empty %}
+{% if page.layout == "lab" %}
+  {% assign content_group = "Research" %}
+{% elsif page.collection == "projects" %}
+  {% assign content_group = "Projects" %}
+{% else %}
+  {% assign content_group = "Personal" %}
+{% endif %}
 <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', '{{ site.data.main_info.google_analystics_tracking_id }}', 'auto');
-  ga('send', 'pageview');
-
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', {{ measurement_id | jsonify }}, { content_group: {{ content_group | jsonify }} });
 </script>
+{% if jekyll.environment == "production" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ measurement_id }}"></script>
+{% endif %}
+{% if page.portfolio or page.layout == "lab" %}
+<script defer src="/assets/analytics.js"></script>
+{% endif %}
+{% endif %}
