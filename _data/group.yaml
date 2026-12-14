@@ -113,6 +113,7 @@ alumni:
 
   - name: Hosna Oyarhoseini
     title: "Master's Student"
+    next: "AI Engineer @ BMO"
     awards:
       - "Vector AI Scholarship 2025"
     coadvisor: "Prof. Lin"
@@ -121,6 +122,7 @@ alumni:
 
   - name: Maryam Ghorbansabagh
     title: "Master's Student"
+    next: "Applied AI Intern @ Vector Institute"
     coadvisor: "Prof. Grossmann"
     coadvisor_link: "https://uwaterloo.ca/psychology/profiles/igor-grossmann"
     # image: "/assets/profile-pics/maryamgh.jpg"

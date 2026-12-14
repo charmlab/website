@@ -13,7 +13,8 @@ if (search) {
     const query = search.value.trim().toLowerCase();
     let count = 0;
     for (const paper of papers) {
-      paper.hidden = !paper.textContent.toLowerCase().includes(query)
+      const searchable = paper.textContent + ' ' + (paper.dataset.previousTitle || '');
+      paper.hidden = !searchable.toLowerCase().includes(query)
         || (category !== '' && !paper.dataset.pillars.split('|').includes(category));
       if (!paper.hidden) count++;
     }

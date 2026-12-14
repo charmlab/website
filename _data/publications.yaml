@@ -26,6 +26,27 @@ topic_categories:
 
 papers:
 
+  - title: "Robust Recourse under Causal Graph Ambiguity"
+    authors: "Li, Sinnott, Kohandel, <u><b>Karimi</b></u>"
+    venue: "arXiv:2611.34723, 2026"
+    pillars: ["Selected", "Correct"]
+    topics: ["Algorithmic Recourse", "Causal Reasoning"]
+    lab_members: ["Anna Li", "Juliette Sinnott"]
+    paper_pdf: "https://arxiv.org/abs/2611.34723"
+    tldr: "In simulations, a stricter test for whether advice would work meant fewer people got advice, but more got their rejections reversed."
+    banner: new!
+
+  - title: "TACC: Type-Aware Counterfactual Couplings for Discrete Outcomes in Gaussian-Process Causal Models"
+    previous_title: "Probabilistic Counterfactual Inference for Discrete Outcomes in Gaussian-Process Causal Models"
+    authors: "Sinnott, <u><b>Karimi</b></u>, Kohandel"
+    venue: "arXiv:2610.08689, 2026"
+    pillars: ["Selected", "Inspect"]
+    topics: ["Causal Reasoning"]
+    lab_members: ["Juliette Sinnott"]
+    paper_pdf: "https://arxiv.org/abs/2610.08689"
+    tldr: "Two models can fit the same data equally well yet disagree about whether a different choice would have changed the outcome."
+    banner: new!
+
   - title: "Mean Flows as Controllable Priors for Solving Inverse Problems"
     authors: "Abdelaal, Du, <u><b>Karimi</b></u>"
     venue: "NeurIPS Workshop on Beyond Next Token Prediction, 2026"
@@ -33,7 +54,7 @@ papers:
     topics: ["Other"]
     lab_members: ["Ahmed Abdelaal", "Xianda Du"]
     paper_pdf: "https://openreview.net/forum?id=fFaia8AlUm"
-    tldr: "A pretrained MeanFlow model can help reconstruct an image from incomplete measurements without retraining the model for each inverse problem."
+    tldr: "One AI model can fill in missing image details across different tasks without being retrained for each one."
     banner: new!
 
   - title: "RecourseBench: A Modular Framework for Reproducible Algorithmic Recourse Evaluation"
@@ -57,7 +78,7 @@ papers:
     paper_pdf: "https://arxiv.org/abs/2605.15761"
     acceptance_rate: "25.7%"
     metric_source: "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/"
-    tldr: "We found that targeted changes to fewer than 1% of head-to-head comparisons can change which model ranks first."
+    tldr: "Changing fewer than 1% of the votes in head-to-head comparisons can put a different AI model at the top of a leaderboard."
     banner: new!
 
   - title: "Metacognition Should Be the Scientific Framework for Bounded and Effective Self-Governance in Generative AI"
@@ -75,7 +96,7 @@ papers:
     pillars: ["Inspect"]
     topics: ["Explainable AI"]
     paper_pdf: "https://arxiv.org/pdf/2602.24176"
-    tldr: "We outline research questions that go beyond explaining a model’s output, including how people can act on what they learn."
+    tldr: "An AI explanation is more useful when it helps someone decide what to do next, such as how to challenge a denial."
     banner: new!
 
   - title: "How social context shapes value-related content in Large Language Model outputs"
@@ -89,7 +110,7 @@ papers:
     paper_pdf: "https://openreview.net/pdf?id=LL5BPovO1v"
     acceptance_rate: "29.1%"
     metric_source: "https://minjiazhang.github.io/publication.html"
-    tldr: "We test whether changing the social setting of a prompt changes which values readers can identify in a language model’s response."
+    tldr: "The same AI can express a value more clearly in some social settings than others, making it harder to judge its values from a single conversation."
     banner: new!
 
   - title: "Explainable AI is Causality in Disguise"
@@ -100,7 +121,7 @@ papers:
     project_label: Explainable AI is Causality in Disguise
     topics: ["Explainable AI", "Causal Reasoning"]
     paper_pdf: "https://arxiv.org/abs/2603.28597"
-    tldr: "An explanation depends on what we assume causes what. Making those assumptions explicit lets us examine whether the explanation holds."
+    tldr: "An AI explanation can depend on assumptions about cause and effect, even when the explanation never spells them out."
 
   - title: "Your Recourse, My Loss? Algorithmic Recourse under Shared Constraints"
     authors: "Khotanlou, Larson, <u><b>Karimi</b></u>"
@@ -140,8 +161,17 @@ papers:
     impact_factor: "4.9"
     metric_source: "https://www.nature.com/srep/about"
     impact_year: 2025
-    tldr: "TCFormer combines convolution and attention to identify which movement a person imagines from their EEG signals."
+    tldr: "TCFormer can tell which movement a person is imagining by reading patterns in the electrical activity recorded from their scalp."
 
+
+  - title: "Bridging Brain with Foundation Models through Self-Supervised Learning"
+    authors: "Altaheri, Karray, Islam, Raju, <u><b>Karimi</b></u>"
+    venue: "arXiv:2506.16009, 2025"
+    pillars: []
+    topics: ["Other"]
+    lab_members: ["Hamdi Altaheri"]
+    paper_pdf: "https://arxiv.org/abs/2506.16009"
+    tldr: "AI can learn patterns from brain recordings even when no one has labelled what the person was doing at the time."
 
   - title: "Prospector Heads: Generalized Feature Attribution for Large Models & Data"
     authors: "Machiraju, Derry, Desai, Guha, <u><b>Karimi</b></u>, Zou, Altman, Ré, Mallick"
@@ -153,7 +183,7 @@ papers:
     paper_pdf: "https://proceedings.mlr.press/v235/machiraju24a.html"
     acceptance_rate: "27.5%"
     metric_source: "https://csconfstats.xoveexu.com/conferences/icml/2024/"
-    tldr: "Prospector heads locate the parts of an input that matter for classification, even with few examples and many features."
+    tldr: "With only a few examples, our method can pinpoint which parts of a tissue image or protein structure matter for a prediction."
 
   - title: "Causal Adversarial Perturbations for Individual Fairness and Robustness in Heterogeneous Data Spaces"
     authors: "Ehyaei, Mohammadi, <u><b>Karimi</b></u>, Samadi, Farnadi"
@@ -165,7 +195,7 @@ papers:
     paper_pdf: "https://ojs.aaai.org/index.php/AAAI/article/view/29070"
     acceptance_rate: "23.7%"
     metric_source: "https://csconfstats.xoveexu.com/conferences/aaai/2024/"
-    tldr: "We use causal models to test whether a prediction stays consistent across meaningful changes to a person’s data, including changes to sensitive attributes."
+    tldr: "To test an AI system for bias, we change a trait such as gender along with the circumstances it may have shaped, then check whether the decision changes."
 
   - title: "On the Relationship Between Explanation and Prediction: A Causal View"
     authors: "<u><b>Karimi</b></u>, Muandet, Kornblith, Schölkopf, Kim"
@@ -176,7 +206,7 @@ papers:
     slides: "/assets/slides/causalxai.pdf"
     acceptance_rate: "27.9%"
     metric_source: "https://csconfstats.xoveexu.com/conferences/icml/2023/"
-    tldr: "We use causal tests to separate how much an explanation depends on a prediction from how much it depends on other factors, such as training data."
+    tldr: "A more accurate model can give a less faithful explanation of what drove its prediction."
 
   - title: "On Data Manifolds Entailed by Structural Causal Models"
     authors: "Dominguez-Olmedo, <u><b>Karimi</b></u>, Arvanitidis, Schölkopf"
@@ -186,7 +216,7 @@ papers:
     paper_pdf: "https://proceedings.mlr.press/v202/dominguez-olmedo23a.html"
     acceptance_rate: "27.9%"
     metric_source: "https://csconfstats.xoveexu.com/conferences/icml/2023/"
-    tldr: "A causal model describes which combinations of features are possible and how far a proposed change moves someone along that surface."
+    tldr: "The smallest change that flips an AI decision on paper can look much larger once we account for how changing one factor affects others."
 
   - title: "Robustness Implies Fairness in Causal Algorithmic Recourse"
     authors: "Ehyaei, <u><b>Karimi</b></u>, Schölkopf, Maghsudi"
@@ -196,7 +226,7 @@ papers:
     paper_pdf: "https://dl.acm.org/doi/abs/10.1145/3593013.3594057"
     acceptance_rate: "24.6%"
     metric_source: "https://steviechancellor.com/wp-content/uploads/2024/03/Chancellor_CV-March-2024.pdf#page=2"
-    tldr: "Under a causal measure of similarity, making recommendations robust to small changes can also ensure similar people receive similar advice."
+    tldr: "Under certain conditions, advice that still works after small changes in someone’s circumstances also gives similar people similar options."
 
   - title: "On the Robustness of Causal Algorithmic Recourse"
     authors: "Dominguez-Olmedo, <u><b>Karimi</b></u>, Schölkopf"
@@ -218,7 +248,7 @@ papers:
     paper_pdf: "https://ojs.aaai.org/index.php/AAAI/article/view/21192"
     acceptance_rate: "15.0%"
     metric_source: "https://csconfstats.xoveexu.com/conferences/aaai/2022/"
-    tldr: "A classifier can treat groups fairly by standard prediction metrics while one group still faces higher costs to reverse a decision."
+    tldr: "An AI system can look fair by standard measures even when reversing a rejection costs one group more than another."
 
   - title: "A Survey of Algorithmic Recourse: Contrastive Explanations & Consequential Recommendations"
     authors: "<u><b>Karimi</b></u>, Barthe, Schölkopf, Valera"
@@ -229,7 +259,7 @@ papers:
     impact_factor: "30.4"
     metric_source: "https://ooir.org/j.php?issn=0360-0300"
     impact_year: 2025
-    tldr: "We compare ways to explain an unfavorable decision and identify actions a person can take to change it."
+    tldr: "Explaining why a loan was denied and finding a practical way to get it approved are different problems. Our survey compares methods for both."
 
   - title: "Algorithmic Recourse under Imperfect Causal Knowledge: a Probabilistic Approach"
     authors: "<u><b>Karimi</b></u><sup>‡</sup>, von Kügelgen<sup>‡</sup>, Schölkopf, Valera"
@@ -241,7 +271,7 @@ papers:
     video: "https://www.youtube.com/watch?v=NBsS_KC23bE&ab_channel=Amir-HosseinKarimi"
     acceptance_rate: "20%"
     metric_source: "https://neurips.cc/media/Press/NeurIPS_2020-Fact_Sheet.pdf"
-    tldr: "When we are unsure how actions affect outcomes, we can estimate the probability that a proposed action will work."
+    tldr: "Even when we’re unsure how an action will affect someone’s circumstances, we can estimate how likely it is to reverse a rejection."
 
   - title: "Algorithmic Recourse: from Counterfactual Explanations to Interventions"
     authors: "<u><b>Karimi</b></u>, Schölkopf, Valera"
@@ -255,7 +285,7 @@ papers:
     video: "https://www.youtube.com/watch?v=3ngjeesGePU&ab_channel=Amir-HosseinKarimi"
     acceptance_rate: "25.0%"
     metric_source: "https://facctconference.org/2021/welcome.html"
-    tldr: "Knowing which features would change a prediction is only a first step. An action can change several features at once."
+    tldr: "A higher salary could qualify you for a loan, but taking a new job might reset your employment history. Our method weighs both effects."
 
   - title: "Scaling Guarantees for Nearest Counterfactual Explanations"
     authors: "Mohammadi, <u><b>Karimi</b></u>, Barthe, Valera"
@@ -265,7 +295,7 @@ papers:
     paper_pdf: "https://dl.acm.org/doi/10.1145/3461702.3462514"
     acceptance_rate: "38.0%"
     metric_source: "https://sigai.acm.org/static/aimatters/7-4/AIMatters-7-4-03-Dennis.pdf#page=2"
-    tldr: "Mixed-integer optimization can find the nearest change that reverses a prediction and certify how close the solution is to optimal."
+    tldr: "Our method finds a small change that reverses an AI decision and can prove how close it is to the smallest possible change."
 
   - title: "Model-Agnostic Counterfactual Explanations for Consequential Decisions"
     authors: "<u><b>Karimi</b></u>, Barthe, Valera"
@@ -275,7 +305,7 @@ papers:
     paper_pdf: "https://proceedings.mlr.press/v108/karimi20a.html"
     code: "https://github.com/charmlab/mace"
     video: "https://www.youtube.com/watch?v=g7OeXoW4OeU&ab_channel=Amir-HosseinKarimi"
-    tldr: "MACE turns the search for a different prediction into a logic problem that a solver can tackle across several model types."
+    tldr: "MACE can find the smallest change that would reverse an automated decision across several kinds of AI models."
 
   - title: "Distance Correlation Autoencoder"
     authors: "Wang, <u><b>Karimi</b></u>, Ghodsi"
@@ -284,7 +314,7 @@ papers:
     other_project: Distance correlation autoencoders
     topics: ["Other"]
     paper_pdf: "https://ieeexplore.ieee.org/document/8489291"
-    tldr: "We use distance correlation to study how an autoencoder represents dependencies in compressed data."
+    tldr: "When a model compresses data, our method checks whether the patterns it keeps are independent or still related."
 
   - title: "FEELS: a Full-Spectrum Enhanced Emotion Learning System for Assisting People with Autism Spectrum Disorder"
     authors: "<u><b>Karimi</b></u>, Boroomand, Pfisterer, Wong"
@@ -293,7 +323,7 @@ papers:
     other_project: FEELS for emotion learning
     topics: ["AI for Social Good"]
     paper_pdf: "https://openjournals.uwaterloo.ca/index.php/vsl/article/view/335"
-    tldr: "FEELS explores how a computer-based learning tool can help autistic people practice recognizing emotions."
+    tldr: "FEELS helps autistic learners practise recognizing emotions on a computer."
 
   - title: "SRP: Efficient class-aware embedding learning for large-scale data via supervised random projections"
     authors: "<u><b>Karimi</b></u>, Wong, Ghodsi"
@@ -302,7 +332,7 @@ papers:
     other_project: Supervised random projections
     topics: ["Random Projections"]
     paper_pdf: "https://arxiv.org/pdf/1811.03166"
-    tldr: "Supervised random projections use class labels to compress large datasets while preserving distinctions between classes."
+    tldr: "Knowing which examples belong together helps us shrink large datasets while keeping different groups easy to tell apart."
 
   - title: "Ensembles of Random Projections for Nonlinear Dimensionality Reduction"
     authors: "<u><b>Karimi</b></u>, Shafiee, Ghodsi, Wong"
@@ -311,7 +341,7 @@ papers:
     other_project: Random projection ensembles
     topics: ["Random Projections"]
     paper_pdf: "https://openjournals.uwaterloo.ca/index.php/vsl/article/view/172"
-    tldr: "Combining several random projections offers a way to capture nonlinear structure in fewer dimensions."
+    tldr: "Combining several simplified views of a dataset can reveal patterns that a single view misses."
 
   - title: "Synthesizing Deep Neural Network Architectures using Biological Synaptic Strength Distributions"
     authors: "<u><b>Karimi</b></u>, Shafiee, Ghodsi, Wong"
@@ -320,7 +350,7 @@ papers:
     other_project: Neural architectures inspired by biology
     topics: ["Random Projections"]
     paper_pdf: "https://arxiv.org/abs/1707.00081"
-    tldr: "We explore how patterns of connection strengths in biological networks can guide the design of neural networks trained on small datasets."
+    tldr: "We use patterns in how strongly brain cells connect to design neural networks that train on small datasets."
 
   - title: "Discovery Radiomics via a Mixture of Deep ConvNet Sequencers for Multi-parametric MRI Prostate Cancer Classification"
     authors: "<u><b>Karimi</b></u>, Chung, Shafiee, Khalvati, Haider, Ghodsi, Wong"
@@ -331,7 +361,7 @@ papers:
     paper_pdf: "https://link.springer.com/chapter/10.1007/978-3-319-59876-5_6"
     acceptance_rate: "54.9%"
     metric_source: "https://link.springer.com/book/10.1007/978-3-319-59876-5"
-    tldr: "We combine neural networks that learn features from different MRI sequences to classify prostate cancer."
+    tldr: "Combining different types of MRI scans lets a model use complementary clues to classify prostate cancer."
 
   - title: "Key-Value Memory Networks for Directly Reading Documents"
     authors: "Miller, Fisch, Dodge, <u><b>Karimi</b></u>, Bordes, Weston"
@@ -342,7 +372,7 @@ papers:
     paper_pdf: "https://aclanthology.org/D16-1147/"
     acceptance_rate: "24.3%"
     metric_source: "https://aclanthology.org/D16-1.pdf#page=12"
-    tldr: "Key-value memory networks separate how a system finds a relevant passage from the information it retrieves to answer a question."
+    tldr: "A question-answering system can use one part of a sentence to find the right passage and another part to extract the answer."
 
   - title: "Spatio-temporal Saliency Detection using Abstracted Fully-Connected Graphical Models"
     authors: "<u><b>Karimi</b></u>, Shafiee, Scharfenberger, BenDaya, Haider, Talukdar, Clausi, Wong"
@@ -353,7 +383,7 @@ papers:
     paper_pdf: "https://ieeexplore.ieee.org/document/7532446"
     acceptance_rate: "≈45%"
     metric_source: "https://www.2016.ieeeicip.org/ICIP%202016/www2.securecms.com/ICIP2016/Accepted.html"
-    tldr: "We model relationships across both space and time to identify which regions of a video stand out."
+    tldr: "Our method uses both appearance and movement to identify which parts of a video are likely to catch a viewer’s eye."
 
   - title: "Automated detection and cell density assessment of keratocytes in the human corneal stroma from ultrahigh resolution optical coherence tomograms"
     authors: "<u><b>Karimi</b></u>, Wong, Bizheva"
@@ -365,4 +395,4 @@ papers:
     impact_factor: "3.2"
     metric_source: "https://www.ooir.org/j.php?issn=2156-7085"
     impact_year: 2025
-    tldr: "An automated method locates keratocytes in high-resolution scans of the cornea and estimates how densely the cells are packed."
+    tldr: "Our software finds cells in scans of the cornea, the clear front of the eye, and estimates how densely they’re packed."

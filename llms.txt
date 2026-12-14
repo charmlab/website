@@ -1,6 +1,6 @@
 # Amir-Hossein Karimi
 
-> Amir-Hossein Karimi is an Assistant Professor in Electrical and Computer Engineering (cross-appointed to the Cheriton School of Computer Science) at the University of Waterloo, a Vector Institute Faculty Affiliate, and holder of the O'Donovan Chair in Trustworthy AI. He leads CHARM Lab. Its two pillars are Inspect (how AI systems reach decisions and how to check them) and Correct (how people can contest decisions and recover from failures).
+> Amir-Hossein Karimi is an Assistant Professor in Electrical and Computer Engineering (cross-appointed to the Cheriton School of Computer Science) at the University of Waterloo, a Vector Institute Faculty Affiliate, and holder of the O'Donovan Chair in Trustworthy AI. He leads the CHARM Lab at the University of Waterloo. The lab aims to make AI trustworthy by developing methods to inspect AI systems and correct failures. He is a member of the Future of Life Institute’s AI safety community.
 
 His research is best known for algorithmic recourse and counterfactual explanations in explainable and responsible AI, published at venues including NeurIPS, ICML, COLM, AAAI, AISTATS, ACM FAccT, and ACM AIES, and in ACM Computing Surveys. He has testified on meaningful recourse before Canada's House of Commons. Before Waterloo he worked at BlackBerry, Meta, Google Brain, and Google DeepMind; he received his PhD from ETH Zurich and the Max Planck Institute for Intelligent Systems.
 

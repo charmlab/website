@@ -1,8 +1,8 @@
-<div class="lab-questions">
+<ol class="lab-questions">
   {% for pillar in site.data.lab.pillars %}
-    <a href="{{ site.lab_path }}#{{ pillar.name | downcase }}">
-      <strong>{{ pillar.name }} <span aria-hidden="true">↓</span></strong>
-      {{ pillar.question }}
-    </a>
+    <li>
+      <em>{{ pillar.question }}</em> (<a href="#{{ pillar.name | downcase }}">{{ pillar.name }}</a>)
+      <p>{{ pillar.principle | replace: ' trust ', ' <span class="award">trust</span> ' }}</p>
+    </li>
   {% endfor %}
-</div>
+</ol>

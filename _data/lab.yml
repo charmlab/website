@@ -1,17 +1,19 @@
-pitch: "Trust in an engineered system rests on two things: someone understands how it works, and there is a way back when it fails. CHARM Lab builds both for AI."
-tagline: "Most safety work makes AI fail-safe. We make it safe to fail."
+pitch: "Our mission is to make AI trustworthy."
+tagline: "Trustworthy AI means making systems both fail-safe and safe to fail."
 pillars:
   - name: Inspect
+    principle: We need to understand how a system works and verify that it behaves as intended. We can do this ourselves or delegate it to an authority we trust (such as an aviation regulator).
     question: What did the system do, and should it have?
-    description: We study how AI systems reach their outputs and whether we can trust those outputs. We use causal explanations to test what shaped a decision. We also ask when we can verify a result and how reliable our evaluations are.
+    description: We trace how AI systems arrive at their outputs and test whether those outputs meet the intended requirements. We use causal explanations to identify what shaped a decision and study how reliably evaluations detect failures.
     examples:
       - leaderboard
       - values
       - xai-causality
       - prospector
   - name: Correct
+    principle: Like all engineered systems, AI systems sometimes fail. They should fail gracefully by signalling what went wrong, limiting the damage and allowing us to recover.
     question: When it fails, how do we get back to a good outcome?
-    description: We study how people can contest a decision and which actions can change the outcome. We call this algorithmic recourse. We also ask how to correct errors in language models and agents at a cost people can bear.
+    description: We study which interventions can change an outcome and what they cost. This includes algorithmic recourse for people affected by automated decisions, as well as methods for correcting errors in language models and agents.
     examples:
       - shared-constraints
       - causal-perturbations

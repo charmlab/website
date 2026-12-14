@@ -1,25 +1,25 @@
 ---
 layout: default
 portfolio: true
-title: CHARM Lab | Inspect & Correct
+title: Trustworthy AI at the University of Waterloo
+description: "Amir H. Karimi leads the CHARM Lab at the University of Waterloo, where the goal is to make AI systems trustworthy."
 ---
 {% assign info = site.data.main_info %}
 <section class="hero" id="bio">
   <div>
     <h1>{{ info.name }}</h1>
-    <p>I’m an Assistant Professor and the O’Donovan Chair in Trustworthy AI at the <a href="https://uwaterloo.ca/">University of Waterloo</a>, and a Faculty Affiliate at the <a href="https://vectorinstitute.ai/">Vector Institute</a>.</p>
-    <p>I lead <a href="/research/">CHARM Lab</a> at Waterloo. Our two research pillars are <a href="/research/#inspect">Inspect</a> and <a href="/research/#correct">Correct</a>.</p>
-    <p>{{ site.data.lab.pitch }}</p>
+    <p>I am the O’Donovan Chair in Trustworthy AI and an Assistant Professor in <a href="https://uwaterloo.ca/electrical-computer-engineering/">ECE</a> &amp; <a href="https://cs.uwaterloo.ca/">CS</a> (cross-app.) at the <a href="https://uwaterloo.ca/">University of Waterloo</a>. I am also a Faculty Affiliate at the <a href="https://vectorinstitute.ai/">Vector Institute</a> and a member of the <a href="https://futureoflife.org/person/mr-amir-hossein-karimi/">Future of Life Institute’s AI safety community</a>.</p>
+    <p>I lead the <a href="/research/">CHARM Lab</a> at the University of Waterloo, where our mission is to make AI <span class="award">trustworthy</span>. <a href="/research/#manifesto"><em>What does this mean and why is it important?</em></a></p>
     <div id="group">
-      <p>I teach in <a href="https://uwaterloo.ca/electrical-computer-engineering">Electrical and Computer Engineering</a> and hold a cross-appointment in the <a href="https://cs.uwaterloo.ca/">Cheriton School of Computer Science</a>. Before Waterloo, I worked at BlackBerry, Meta, Google Brain, and Google DeepMind.</p>
+      <p>Before Waterloo, I worked at BlackBerry, Meta, Google Brain, and Google DeepMind. I also spent time at the University of Toronto, Stanford, ETH Zurich, and the Max Planck Institute for Intelligent Systems.</p>
       <details>
         <summary>Full biography</summary>
         {% include biography.html %}
-        <p id="people">Interested in working together? <a href="/research/#people">Meet the CHARM Lab team</a> or <a href="/research/#join">apply to join us</a>.</p>
+        <p id="people">Interested in working together? <a href="/research/#people">Meet the CHARM Lab team</a> or <a href="#join">apply to join us</a>.</p>
       </details>
     </div>
     <div class="actions">
-      <a class="pill" href="/assets/cv/cv.pdf">View CV <span>↗</span></a>
+      <a class="pill" href="/assets/cv/cv.pdf">View CV <span><i class="external-arrow" aria-hidden="true"></i></span></a>
       {% include socials.html %}
     </div>
   </div>
@@ -53,13 +53,13 @@ title: CHARM Lab | Inspect & Correct
       <small>{{ paper.venue }}</small>
       {% include paper_award.html %}
       {% include paper_metric.html %}
-      <h3>{{ paper.title }} ↗</h3>
+      <h3>{{ paper.title }} <i class="external-arrow" aria-hidden="true"></i></h3>
     </a>
     {% endfor %}
   </div>
 </section>
 <section id="writing">
-  <div class="heading"><h2>Strategic Guidance</h2><a href="{{ info.medium }}">More on Medium ↗</a></div>
+  <div class="heading"><h2>Strategic Guidance</h2><a href="{{ info.medium }}">More on Medium <i class="external-arrow" aria-hidden="true"></i></a></div>
   <div class="grid">
     {% for w in site.data.writing limit:6 %}
     <a class="feature" data-writing="{{ w.title | escape }}" href="{{ w.url }}">
@@ -67,11 +67,12 @@ title: CHARM Lab | Inspect & Correct
         <img loading="lazy" alt="" src="/assets/covers/{{ w.img }}">
         {% if w.video %}<i class="fa fa-play" aria-hidden="true"></i>{% endif %}
       </span>
-      <small>{% if w.video %}Video · House of Commons of Canada{% else %}{{ w.date }}{% endif %}</small><h3>{{ w.title }} ↗</h3>
+      <small>{% if w.video %}Video · House of Commons of Canada{% else %}{{ w.date }}{% endif %}</small><h3>{{ w.title }} <i class="external-arrow" aria-hidden="true"></i></h3>
     </a>
     {% endfor %}
   </div>
 </section>
+{% include join.html %}
 <section id="misc" class="split">
   <h2>Get in touch</h2>
   <div>

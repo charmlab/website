@@ -12,20 +12,19 @@ show_blog: false
   <div>
     <h1>CHARM Lab</h1>
     <p class="byline">Led by <a href="{{ site.personal_url }}/">Amir-Hossein Karimi</a></p>
-    <p>{{ site.data.lab.pitch }}</p>
-    <p class="tagline">{{ site.data.lab.tagline }}</p>
-    {% include lab_questions.html %}
-    <div class="actions"><a class="pill" href="#manifesto">Manifesto ↓</a><a href="#people">People ↓</a><a href="#publications">Publications ↓</a>{% if page.show_blog %}<a href="#blog">Blog ↓</a>{% endif %}</div>
+    <p>{{ site.data.lab.pitch | replace: 'trustworthy', '<span class="award">trustworthy</span>' }} <a href="#manifesto">Read the manifesto</a></p>
+    <div class="actions"><a href="#publications">Publications ↓</a><a href="#people">People ↓</a>{% if page.show_blog %}<a href="#blog">Blog ↓</a>{% endif %}</div>
   </div>
   {% include spiral.html %}
 </section>
 <section id="manifesto">
-  <h2>Why CHARM Lab exists</h2>
+  <h2>Why the CHARM Lab exists</h2>
   <div class="manifesto-intro">
     <div>
-      <p>Adoption rests on trust. We can judge for ourselves whether a system works as intended, or we can delegate that judgment to people we trust.</p>
-      <p>When we board a plane, few of us inspect it ourselves. We rely on aviation regulators to set and enforce safety standards, and on the crew to respond if something goes wrong.</p>
-      <p>AI is an engineered system. Like all engineered systems, it will sometimes fail. To earn our trust, it must work as intended and, when it fails, fail gracefully so we can recover.</p>
+      <p><strong>What does it mean to design a <span class="award">trustworthy</span> system?</strong></p>
+      <p>Our lab investigates this question through two research pillars.</p>
+      {% include lab_questions.html %}
+      <p class="tagline"><strong>{{ site.data.lab.tagline | replace_first: 'Trustworthy AI', '<span class="award">Trustworthy AI</span>' }}</strong></p>
     </div>
     {% include capability_gap.html %}
   </div>
@@ -40,7 +39,7 @@ show_blog: false
             {% for example in pillar.examples %}
               {% assign work = publications.papers | where: "project_id", example | first %}
               <li>
-                {% if work.paper_pdf != empty %}<a href="{{ work.paper_pdf }}">{{ work.project_label }} ↗</a>{% else %}{{ work.project_label }}{% endif %}
+                {% if work.paper_pdf != empty %}<a href="{{ work.paper_pdf }}">{{ work.project_label }} <i class="external-arrow" aria-hidden="true"></i></a>{% else %}{{ work.project_label }}{% endif %}
                 <span>{{ work.venue }}</span>
               </li>
             {% endfor %}
@@ -48,18 +47,39 @@ show_blog: false
         </div>
       {% endfor %}
     </div>
+    {% assign wise = publications.papers | where: "project_id", "wise-machines" | first %}
+    <h3>Exploratory work</h3>
+    <p>We’re exploring <a href="{{ wise.paper_pdf }}">metacognition</a> and self-correction. Can a model recognize when its reasoning goes wrong and revise its answer? We’re also exploring continual learning, including how a model can learn from new examples without losing what it already knows.</p>
     <h3>Other past work</h3>
     <ul class="other-projects">
       {% for work in publications.papers %}
         {% if work.other_project %}
-          <li><a href="{{ work.paper_pdf }}">{{ work.other_project }} ↗</a></li>
+          <li><a href="{{ work.paper_pdf }}">{{ work.other_project }} <i class="external-arrow" aria-hidden="true"></i></a></li>
         {% endif %}
       {% endfor %}
     </ul>
   </div>
-  {% assign wise = publications.papers | where: "project_id", "wise-machines" | first %}
-  <h3>Exploratory work</h3>
-  <p>We’re exploring <a href="{{ wise.paper_pdf }}">metacognition</a> and self-correction. Can a model recognize when its reasoning goes wrong and revise its answer? We’re also exploring continual learning, including how a model can learn from new examples without losing what it already knows.</p>
+</section>
+<section id="publications">
+  <div class="heading">
+    <h2>Publications</h2>
+    <input type="search" placeholder="Search publications…" aria-label="Search publications">
+  </div>
+  <div class="controls pillars" role="group" aria-label="Publication categories">
+    {% for category in publications.pillar_categories %}
+      <button type="button" value="{{ category.name }}" aria-pressed="{{ forloop.first }}">{{ category.name }}</button>
+    {% endfor %}
+    <a href="{{ site.data.main_info.google_scholar }}">Google Scholar <i class="external-arrow" aria-hidden="true"></i></a>
+  </div>
+  {% assign selected = publications.papers | where_exp: "paper", "paper.pillars contains 'Selected'" %}
+  <div class="meta">
+    <span role="status">{{ selected.size }} publications</span>
+    <button type="button" id="show-all">Show all {{ publications.papers.size }}</button>
+    <span>‡ indicates equal contribution</span>
+  </div>
+  {% for paper in publications.papers %}
+    {% include paper_card.html paper=paper %}
+  {% endfor %}
 </section>
 <section id="people">
   <div class="heading"><h2>People</h2></div>
@@ -82,7 +102,7 @@ show_blog: false
           {% include member_card.html person=member %}
         {% endfor %}
         <a class="members-card join-card" href="#join" aria-label="You — Join us">
-          <span class="initials" aria-hidden="true"><i class="fa fa-user"></i></span>
+          {% include join_icon.html %}
           <span class="name">You</span>
           <span class="title">Join us ↓</span>
         </a>
@@ -105,36 +125,7 @@ show_blog: false
       </div>
     </div>
 </section>
-<section id="join" class="split" tabindex="-1">
-  <h2>Join us</h2>
-  <div>
-    <p><strong>A research lab produces two things: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7532453622513647616/">research</a> and <a href="https://www.linkedin.com/posts/amirhkarimi_a-research-lab-produces-two-things-research-share-7492603337192878082-9Iwf">researchers</a>.</strong></p>
-    <p>In <a href="#inspect">Inspect</a>, we study how AI systems reach decisions and how to check them. In <a href="#correct">Correct</a>, we study what people can do when a decision goes wrong.</p>
-    <p>We learn together at weekly Tea Talks and at Cake Talks once a term. Our research connects <strong>theory and practice</strong> through foundational questions with real-world consequences.</p>
-    <p>We welcome exceptional, highly motivated students and visitors at the bachelor’s, master’s, doctoral and postdoctoral levels. If these questions fit your interests and your background in machine learning, computer science or a related field, please <a href="https://forms.gle/yqLBPJb6Gok4J1jv8"><strong>fill out this form</strong></a>.</p>
-  </div>
-</section>
-<section id="publications">
-  <div class="heading">
-    <h2>Publications</h2>
-    <input type="search" placeholder="Search publications…" aria-label="Search publications">
-  </div>
-  <div class="controls pillars" role="group" aria-label="Publication categories">
-    {% for category in publications.pillar_categories %}
-      <button type="button" value="{{ category.name }}" aria-pressed="{{ forloop.first }}">{{ category.name }}</button>
-    {% endfor %}
-    <a href="{{ site.data.main_info.google_scholar }}">Google Scholar ↗</a>
-  </div>
-  {% assign selected = publications.papers | where_exp: "paper", "paper.pillars contains 'Selected'" %}
-  <div class="meta">
-    <span role="status">{{ selected.size }} publications</span>
-    <button type="button" id="show-all">Show all {{ publications.papers.size }}</button>
-    <span>‡ indicates equal contribution</span>
-  </div>
-  {% for paper in publications.papers %}
-    {% include paper_card.html paper=paper %}
-  {% endfor %}
-</section>
+{% include join.html %}
 {% if page.show_blog %}
 <section id="blog" class="split">
   <h2>Lab blog</h2>

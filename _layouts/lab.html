@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if page.lab_home %}
-    {% assign title = page.title | append: " — " | append: site.data.lab.pitch %}
+    {% assign title = page.title %}
     {% assign description = site.data.lab.pitch %}
   {% else %}
     {% assign title = page.title | append: " | CHARM Lab" %}

@@ -3,10 +3,6 @@
 <head>
   {% assign page_title = page.title | default: "Home" %}
   {% assign page_description = page.description | default: "Official website of Amir H. Karimi, Assistant Professor at the University of Waterloo and lead of the CHARM Lab, featuring research, publications, teaching, and group information." %}
-  {% if page.portfolio %}
-    {% assign page_description = site.data.lab.pitch %}
-    {% assign page_title = page.title | append: " — " | append: page_description %}
-  {% endif %}
   {% assign site_root = site.url | append: site.baseurl %}
   {% if page.url == "/" or page.url == "/index.html" %}
     {% assign canonical_url = site_root | append: "/" %}

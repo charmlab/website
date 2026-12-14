@@ -10,6 +10,7 @@ Dir.chdir(root) do
     _data/group.yaml _data/lab.yml _data/publications.yaml _posts _layouts/lab.html
     _includes/google_analytics.html _includes/member_card.html _includes/paper_card.html
     _includes/tldr.html _includes/paper_metric.html _includes/paper_award.html _includes/spiral.html
+    _includes/join.html _includes/join_icon.html
     _includes/portfolio.html _includes/socials.html _includes/lab_questions.html _includes/capability_gap.html
     assets/portfolio.css assets/portfolio.js assets/analytics.js assets/fonts
     assets/slides/causalxai.pdf assets/profile-pics/toronto.png
