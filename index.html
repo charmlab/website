@@ -2,18 +2,18 @@
 layout: default
 portfolio: true
 title: Trustworthy AI at the University of Waterloo
-description: "Amir H. Karimi leads the CHARM Lab at the University of Waterloo, where the goal is to make AI systems trustworthy."
+description: "Amir H. Karimi holds the O’Donovan Chair in Trustworthy AI at the University of Waterloo. Explore the CHARM Lab’s research, teaching resources, writing and talks."
 ---
 {% assign info = site.data.main_info %}
 <section class="hero" id="bio">
   <div>
     <h1>{{ info.name }}</h1>
-    <p>I am the O’Donovan Chair in Trustworthy AI and an Assistant Professor in <a href="https://uwaterloo.ca/electrical-computer-engineering/">ECE</a> &amp; <a href="https://cs.uwaterloo.ca/">CS</a> (cross-app.) at the <a href="https://uwaterloo.ca/">University of Waterloo</a>. I am also a Faculty Affiliate at the <a href="https://vectorinstitute.ai/">Vector Institute</a> and a member of the <a href="https://futureoflife.org/person/mr-amir-hossein-karimi/">Future of Life Institute’s AI safety community</a>.</p>
+    <p>I hold the O’Donovan Chair in Trustworthy AI and am an Assistant Professor in <a href="https://uwaterloo.ca/electrical-computer-engineering/">ECE</a> &amp; <a href="https://cs.uwaterloo.ca/">CS</a> (cross-app.) at the <a href="https://uwaterloo.ca/">University of Waterloo</a>. I am also a Faculty Affiliate at the <a href="https://vectorinstitute.ai/">Vector Institute</a> and a member of the <a href="https://futureoflife.org/person/mr-amir-hossein-karimi/">Future of Life Institute’s AI safety community</a>.</p>
     <p>I lead the <a href="/research/">CHARM Lab</a> at the University of Waterloo, where our mission is to make AI <span class="award">trustworthy</span>. <a href="/research/#manifesto"><em>What does this mean and why is it important?</em></a></p>
     <div id="group">
       <p>Before Waterloo, I worked at BlackBerry, Meta, Google Brain, and Google DeepMind. I also spent time at the University of Toronto, Stanford, ETH Zurich, and the Max Planck Institute for Intelligent Systems.</p>
       <details>
-        <summary>Full biography</summary>
+        <summary>Official bio</summary>
         {% include biography.html %}
         <p id="people">Interested in working together? <a href="/research/#people">Meet the CHARM Lab team</a> or <a href="#join">apply to join us</a>.</p>
       </details>
@@ -59,15 +59,15 @@ description: "Amir H. Karimi leads the CHARM Lab at the University of Waterloo, 
   </div>
 </section>
 <section id="writing">
-  <div class="heading"><h2>Strategic Guidance</h2><a href="{{ info.medium }}">More on Medium <i class="external-arrow" aria-hidden="true"></i></a></div>
+  <div class="heading"><h2>Writing and talks</h2><a href="{{ info.medium }}">More on Medium <i class="external-arrow" aria-hidden="true"></i></a></div>
   <div class="grid">
     {% for w in site.data.writing limit:6 %}
-    <a class="feature" data-writing="{{ w.title | escape }}" href="{{ w.url }}">
+    <a class="feature" aria-labelledby="writing-title-{{ forloop.index }}" data-writing="{{ w.title | escape }}" href="{{ w.url }}">
       <span class="guidance-cover">
-        <img loading="lazy" alt="" src="/assets/covers/{{ w.img }}">
+        <img loading="lazy" alt="{{ w.alt | default: w.title | escape }}" src="/assets/covers/{{ w.img }}">
         {% if w.video %}<i class="fa fa-play" aria-hidden="true"></i>{% endif %}
       </span>
-      <small>{% if w.video %}Video · House of Commons of Canada{% else %}{{ w.date }}{% endif %}</small><h3>{{ w.title }} <i class="external-arrow" aria-hidden="true"></i></h3>
+      <small>{% if w.video %}Video · House of Commons of Canada{% else %}{{ w.date }}{% endif %}</small><h3 id="writing-title-{{ forloop.index }}">{{ w.title }} <i class="external-arrow" aria-hidden="true"></i></h3>
     </a>
     {% endfor %}
   </div>
@@ -77,6 +77,6 @@ description: "Amir H. Karimi leads the CHARM Lab at the University of Waterloo, 
   <h2>Get in touch</h2>
   <div>
     <p>For press inquiries, talks, teaching engagements, or startup consultations on product strategy, scaling, and fundraising, email <a href="mailto:amirhkarimi@gmail.com">amirhkarimi@gmail.com</a>.</p>
-    <p>Thank you to the University of Waterloo, NSERC, CIFAR, Google, Waterloo.AI, and the O’Donovan family for supporting our research.</p>
+    <p>Thank you to the University of Waterloo, NSERC, CIFAR, Mitacs, Google, Waterloo.AI, and the O’Donovan family for supporting our research.</p>
   </div>
 </section>

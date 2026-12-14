@@ -14,19 +14,20 @@
   <!-- Basic Page Needs
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta charset="utf-8">
-  <title>{{ site.data.main_info.name }} | {{ page_title | escape }}</title>
-  <meta name="description" content="{{ page_description }}">
-  <meta name="author" content="Amir-Hossein Karimi">
+  {% capture display_title %}{{ site.data.main_info.name }} | {{ page_title }}{% endcapture %}
+  <title>{{ display_title | escape }}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  <meta name="author" content="{{ site.data.main_info.name | escape }}">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <meta property="og:title" content="Amir-Hossein Karimi" />
-  <meta property="og:description" content="{{ page_description }}" />
+  <meta property="og:title" content="{{ display_title | escape }}" />
+  <meta property="og:description" content="{{ page_description | escape }}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{{ canonical_url }}" />
-  <meta property="og:site_name" content="Amir-Hossein Karimi" />
+  <meta property="og:site_name" content="{{ site.data.main_info.name | escape }}" />
   <meta property="og:image" content="{{ profile_image_url }}" />
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Amir-Hossein Karimi">
-  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:title" content="{{ display_title | escape }}">
+  <meta name="twitter:description" content="{{ page_description | escape }}">
   <meta name="twitter:image" content="{{ profile_image_url }}">
   <link rel="canonical" href="{{ canonical_url }}" />
 
@@ -316,7 +317,7 @@
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#bio" | prepend: site.baseurl }}>bio</a></li>
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#group" | prepend: site.baseurl }}>✨CHARM Lab✨</a></li>
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#research-teaching" | prepend: site.baseurl }}>research &amp; teaching</a></li>
-          <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#writing" | prepend: site.baseurl }}>strategic guidance</a></li>
+          <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#writing" | prepend: site.baseurl }}>Writing and talks</a></li>
           <li class="navbar-item"><a class="navbar-link" href={{ "/index.html#misc" | prepend: site.baseurl }}>Misc.</a></li>
           {% endif %}
           <li class="navbar-item navbar-item-right">

@@ -1,21 +1,31 @@
-# Strategic Guidance features in display order. The first six appear on the homepage.
+# Writing and talks features in display order. The first six appear on the homepage.
 - title: "Canadian Parliamentary Appearance"
   url: https://www.youtube.com/watch?v=WtP1FCMhsBE
   img: proc-testimony.jpg
+  alt: "Amir Karimi speaking into a microphone at a House of Commons committee meeting"
   video: true
-- title: "Rip, Don’t Peel: Rethinking Education for an Exponential World"
+- title: "After the truce: Universities when capital no longer needs labor."
+  url: https://amirhkarimi.medium.com/after-the-truce-universities-when-capital-no-longer-needs-labor-4cc5e375ff47
+  img: writing-after-the-truce.png
+  alt: "Red and blue curves diverge beside a sketch of a university and a stack of coins."
+  date: Dec 2026
+- title: "Rip, Don’t Peel: Rethinking Education After the Credential"
   url: https://amirhkarimi.medium.com/rip-dont-peel-rethinking-education-for-an-exponential-world-48ca545faa74
   img: writing-rip-dont-peel.jpg
+  alt: "A bandage peeling away from graph paper beside a rising curve"
   date: Nov 2026
 - title: "Drugs, AI, and What Remains of Us"
   url: https://amirhkarimi.medium.com/drugs-ai-and-what-remains-of-us-2efa1494ecf5
   img: writing-drugs-ai.jpg
+  alt: "A capsule and a branching neuron connected by a red curve"
   date: Nov 2026
 - title: "Learning to Think for Yourself in the Age of AI"
   url: https://amirhkarimi.medium.com/learning-to-think-for-yourself-in-the-age-of-ai-f783962c1c8b
   img: writing-think-for-yourself.jpg
+  alt: "A man drawing connections between neurons on paper"
   date: Nov 2026
 - title: "Researchfluencers"
   url: https://amirhkarimi.medium.com/researchfluencers-7b1a5491e2f2
   img: writing-researchfluencers.jpg
+  alt: "A person stepping out of a phone to address an audience"
   date: Jun 2021

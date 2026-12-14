@@ -85,8 +85,10 @@ body.dark-mode .aud-lb:not(.on){opacity:.72}
 .aud-wave{display:flex;align-items:center;gap:3px;height:46px}
 .aud-wave b{width:4px;border-radius:2px}
 /* event: a ticket */
-.aud-ticket{width:78%;height:46px;border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.12em;font-weight:600;background:var(--aud-card)}
-.aud-ticket::before,.aud-ticket::after{content:'';position:absolute;top:50%;width:12px;height:12px;border-radius:50%;margin-top:-6px}
+.aud-ticket-cover{background:var(--ticket-tint)}
+.aud-main .aud-ticket{flex:0 0 96px;white-space:nowrap}
+.aud-ticket{border:1px dashed currentColor;width:78%;height:46px;border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.12em;font-weight:600;background:var(--aud-card)}
+.aud-ticket::before,.aud-ticket::after{background:var(--ticket-tint);content:'';position:absolute;top:50%;width:12px;height:12px;border-radius:50%;margin-top:-6px}
 .aud-ticket::before{left:-7px}.aud-ticket::after{right:-7px}
 /* social: a phone */
 .aud-phone{width:34px;height:60px;border-radius:8px;border:1.5px solid;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:7px;box-sizing:border-box}

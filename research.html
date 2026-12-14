@@ -12,22 +12,22 @@ show_blog: false
   <div>
     <h1>CHARM Lab</h1>
     <p class="byline">Led by <a href="{{ site.personal_url }}/">Amir-Hossein Karimi</a></p>
-    <p>{{ site.data.lab.pitch | replace: 'trustworthy', '<span class="award">trustworthy</span>' }} <a href="#manifesto">Read the manifesto</a></p>
+    <p>{{ site.data.lab.mission | replace: 'trustworthy', '<span class="award">trustworthy</span>' }} <a href="#manifesto">Read the manifesto</a></p>
     <div class="actions"><a href="#publications">Publications ↓</a><a href="#people">People ↓</a>{% if page.show_blog %}<a href="#blog">Blog ↓</a>{% endif %}</div>
   </div>
   {% include spiral.html %}
 </section>
 <section id="manifesto">
-  <h2>Why the CHARM Lab exists</h2>
   <div class="manifesto-intro">
     <div>
+      <h2>Why the CHARM Lab exists</h2>
       <p><strong>What does it mean to design a <span class="award">trustworthy</span> system?</strong></p>
-      <p>Our lab investigates this question through two research pillars.</p>
-      {% include lab_questions.html %}
-      <p class="tagline"><strong>{{ site.data.lab.tagline | replace_first: 'Trustworthy AI', '<span class="award">Trustworthy AI</span>' }}</strong></p>
+      <p>{{ site.data.lab.pitch | escape | replace_first: 'Trust ', '<span class="award">Trust</span> ' }}
+        {{ site.data.lab.tagline | replace_first: 'Trustworthy AI', '<span class="award">Trustworthy AI</span>' }}</p>
     </div>
     {% include capability_gap.html %}
   </div>
+  {% include lab_questions.html %}
   <div id="projects">
     <h2>Inspect &amp; Correct</h2>
     <div class="grid">
@@ -39,7 +39,7 @@ show_blog: false
             {% for example in pillar.examples %}
               {% assign work = publications.papers | where: "project_id", example | first %}
               <li>
-                {% if work.paper_pdf != empty %}<a href="{{ work.paper_pdf }}">{{ work.project_label }} <i class="external-arrow" aria-hidden="true"></i></a>{% else %}{{ work.project_label }}{% endif %}
+                {% if work.paper_pdf != empty %}<a href="{{ work.paper_pdf }}">{{ work.project_label | default: work.title | escape }} <i class="external-arrow" aria-hidden="true"></i></a>{% else %}{{ work.project_label | default: work.title | escape }}{% endif %}
                 <span>{{ work.venue }}</span>
               </li>
             {% endfor %}

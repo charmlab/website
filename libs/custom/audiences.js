@@ -35,10 +35,10 @@
   function rgba(c, a) { return 'rgba(' + c + ',' + a + ')'; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
-  function visual(t, d, img) {
+  function visual(t, d, img, title) {
     var tint = rgba(d.rgb, 0.14), i, s = '';
     if (img) {
-      return '<div class="aud-vis aud-img"><img src="/assets/covers/' + img + '.jpg" alt="" loading="lazy" decoding="async">' +
+      return '<div class="aud-vis aud-img"><img src="/assets/covers/' + img + '.jpg" alt="' + esc((t === 'video' ? 'Video thumbnail for ' : 'Cover for ') + title) + '" loading="lazy" decoding="async">' +
         (t === 'video' ? '<span class="aud-play"><i class="fa fa-play" aria-hidden="true"></i></span>' : '') + '</div>';
     }
     switch (t) {
@@ -51,7 +51,7 @@
         [10, 22, 34, 18, 42, 28, 14, 36, 24, 12, 30, 20, 8].forEach(function (h) { s += '<b style="height:' + h + 'px;background:' + d.dk + '"></b>'; });
         return '<div class="aud-vis" style="background:' + tint + '"><div class="aud-wave">' + s + '</div></div>';
       case 'ticket':
-        return '<div class="aud-vis" style="background:' + tint + '"><div class="aud-ticket" style="color:' + d.dk + ';border:1px dashed ' + d.dk + '">ADMIT ONE</div><style>#audience-map .aud-ticket::before,#audience-map .aud-ticket::after{background:' + tint + '}</style></div>';
+        return '<div class="aud-vis aud-ticket-cover" aria-hidden="true" style="--ticket-tint:' + tint + ';color:' + d.dk + '"><div class="aud-ticket">ADMIT ONE</div></div>';
       case 'social':
         return '<div class="aud-vis" style="background:' + tint + '"><div class="aud-phone" style="border-color:' + d.dk + '"><span class="av" style="background:' + d.dk + '"></span><i style="background:' + d.dk + '"></i><i style="background:' + rgba(d.rgb, 0.6) + ';width:14px"></i></div></div>';
       case 'cert':
@@ -126,8 +126,8 @@
     var c = '';
     d.items.forEach(function (it, i) {
       var ext = it[3].charAt(0) !== '/';
-      c += '<a class="aud-cd" href="' + esc(it[3]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' style="animation-delay:' + (i * 60) + 'ms" data-audience="' + d.name + '">' +
-        visual(it[0], d, it[4]) + '<span class="ct"><p class="tt">' + esc(it[1]) + '</p><p class="mt">' + esc(it[2]).replace(/\.(?=\S)/g, '.<wbr>') + '</p></span></a>';
+      c += '<a class="aud-cd" aria-labelledby="aud-copy-' + d.k + '-' + i + '" href="' + esc(it[3]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' style="animation-delay:' + (i * 60) + 'ms" data-audience="' + d.name + '">' +
+        visual(it[0], d, it[4], it[1]) + '<span class="ct" id="aud-copy-' + d.k + '-' + i + '"><p class="tt">' + esc(it[1]) + '</p><p class="mt">' + esc(it[2]).replace(/\.(?=\S)/g, '.<wbr>') + '</p></span></a>';
     });
     grid.innerHTML = c;
     var lb = pyr.querySelector('.aud-lb[data-k="' + d.k + '"]');

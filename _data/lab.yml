@@ -1,5 +1,6 @@
-pitch: "Our mission is to make AI trustworthy."
-tagline: "Trustworthy AI means making systems both fail-safe and safe to fail."
+mission: "Our mission is to make AI trustworthy."
+pitch: "Trust in an engineered system rests on two things: understanding how it works, and a way back when it fails. Our lab investigates this question through two research pillars: Inspect & Correct."
+tagline: "Trustworthy AI means making systems both <em>fail-safe</em> and <em>safe to fail</em>."
 pillars:
   - name: Inspect
     principle: We need to understand how a system works and verify that it behaves as intended. We can do this ourselves or delegate it to an authority we trust (such as an aviation regulator).

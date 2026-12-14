@@ -212,7 +212,8 @@ article p { margin: 10px 0 0; font-size: 16px }
 }
 .lab .actions { flex-wrap: wrap; gap: 12px 20px }
 .lab .byline { font: 16px/1.45 var(--sans); color: #545457 }
-#manifesto .grid { margin-top: 24px; gap: 18px }
+#manifesto { padding-top: 34px }
+#manifesto .grid { margin-top: 16px }
 #manifesto .grid div { border-top: 2px solid var(--gold); padding-top: 8px }
 #manifesto h3 { color: var(--blue) }
 .metric { display: inline-block; font: 500 14px/1.5 var(--sans); margin: 4px 0 0 6px }
@@ -263,13 +264,13 @@ article p { margin: 10px 0 0; font-size: 16px }
 .links a { white-space: nowrap }
 
 /* Lab introduction and the two research sections */
-.lab-questions { margin: 16px 0; padding-left: 1.25em }
+.lab-questions { display: grid; margin: 28px 0 0; padding: 0 }
+.lab-questions li { margin-left: 1.25em }
 .lab-questions li::marker { font-weight: 700 }
-.lab-questions li + li { margin-top: 14px }
 .lab-questions p { margin: 4px 0 0 }
 .lab-expansion { flex-basis: 100%; margin: 0; font: 15px var(--sans); color: var(--muted-color) }
-#projects { margin-top: 32px }
-#projects .grid { grid-template-columns: 1fr 1fr; gap: 36px }
+#projects { margin-top: 24px }
+.lab-questions, #projects .grid { grid-template-columns: 1fr 1fr; gap: 36px }
 #projects .grid > div { scroll-margin-top: 24px }
 #projects ul { list-style: none; padding: 0; margin: 14px 0; font: 17px/1.4 var(--sans) }
 #projects li { padding: 8px 0; border-top: 1px solid var(--rule) }
@@ -279,7 +280,7 @@ article p { margin: 10px 0 0; font-size: 16px }
 #manifesto > h3, #projects > h3 { margin-top: 24px }
 @media (max-width: 760px) {
   .other-projects { grid-template-columns: 1fr }
-  #projects .grid { grid-template-columns: 1fr; gap: 12px }
+  .lab-questions, #projects .grid { grid-template-columns: 1fr; gap: 12px }
 }
 @media (min-width: 761px) {
   #bio { grid-template-columns: 62% 36% }
@@ -303,34 +304,38 @@ article > .tldr { grid-column: 1 / -1; text-wrap: pretty }
 }
 .manifesto-intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
+  grid-template-columns: 55fr 45fr;
+  align-items: start;
   gap: 32px;
-  margin-top: 20px;
 }
-.manifesto-intro p { text-wrap: pretty }
-.manifesto-intro p:last-child { margin-bottom: 0 }
+.manifesto-intro h2 { margin-bottom: 20px; text-wrap: balance }
+.manifesto-intro p, .lab-questions li { text-wrap: balance }
+.manifesto-intro em, .manifesto-intro .award { white-space: nowrap }
+.lab-questions p { text-wrap: pretty }
+.manifesto-intro p:last-child { margin: 16px 0 0; line-height: 1.55 }
 .capability-gap {
   margin: 0;
-  padding: 18px;
-  background: #fffdf9;
-  border: 1px solid var(--rule);
-  border-radius: 14px;
   font-family: var(--sans);
   container-type: inline-size;
 }
-.gap-plot { display: grid; grid-template-columns: 70% 30% }
+.gap-plot { display: grid; grid-template-columns: 65% 35% }
 .gap-plot svg { display: block; width: 100%; stroke-width: 2 }
+.gap-plot svg text { font-size: 20px }
 .gap-plot path[class] { stroke: currentColor }
 .gap-plot .capability { color: #c4472e; top: 7% }
 .gap-plot .trustworthy { color: #224ee0; top: 42.5% }
 .gap-plot .adoption { color: #996209; top: 67% }
-.gap-plot div { position: relative; font-size: clamp(12px,3.25cqi,18px); line-height: 1.1; font-weight: 500 }
+.gap-plot div { position: relative; font-size: clamp(12px,3.45cqi,15px); line-height: 1.1; font-weight: 500 }
 .gap-plot span { position: absolute; left: 3%; transform: translateY(-50%) }
-.capability-gap figcaption { text-align: center; font-size: 14px; color: var(--muted-color); margin-top: 8px }
-@media (max-width: 960px) {
+.capability-gap figcaption { text-wrap: balance; text-align: center; font-size: 14px; color: var(--muted-color); margin-top: 12px }
+@media (min-width: 761px) and (max-width: 960px) {
+  .manifesto-intro { gap: 20px }
+  .manifesto-intro p { font-size: 18px }
+  .gap-plot { grid-template-columns: 66% 34% }
+}
+@media (max-width: 760px) {
   .manifesto-intro { grid-template-columns: 1fr; gap: 18px }
-  .capability-gap { width: min(100%,580px); justify-self: center; padding: 12px }
+  .capability-gap { width: min(100%,480px); justify-self: center }
 }
 @container (max-width: 345px) {
   .gap-plot { grid-template-columns: 62% 38% }

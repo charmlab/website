@@ -100,11 +100,10 @@ papers:
     banner: new!
 
   - title: "How social context shapes value-related content in Large Language Model outputs"
-    authors: "Ghorbansabagh, <u><b>Karimi</b></u>, Grossmann"
+    authors: "Ghorbansabagh, Ji, <u><b>Karimi</b></u>, Grossmann"
     venue: "COLM 2026"
     pillars: ["Inspect"]
     project_id: values
-    project_label: Inferring values across language models
     topics: ["Other"]
     lab_members: ["Maryam Ghorbansabagh"]
     paper_pdf: "https://openreview.net/pdf?id=LL5BPovO1v"
