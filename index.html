@@ -48,12 +48,12 @@ description: "Amir H. Karimi holds the O’Donovan Chair in Trustworthy AI at th
     {% assign highlights = "leaderboard,shared-constraints,wise-machines" | split: "," %}
     {% for project in highlights %}
     {% assign paper = site.data.publications.papers | where: "project_id", project | first %}
-    <a class="feature" href="{{ paper.paper_pdf }}">
+    <a class="feature" href="{{ paper.detail_url }}">
       {% include plot.html %}
       <small>{{ paper.venue }}</small>
       {% include paper_award.html %}
       {% include paper_metric.html %}
-      <h3>{{ paper.title }} <i class="external-arrow" aria-hidden="true"></i></h3>
+      <h3>{{ paper.title }} →</h3>
     </a>
     {% endfor %}
   </div>

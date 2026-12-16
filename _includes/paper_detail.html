@@ -1,0 +1,23 @@
+{% assign paper = page.paper %}
+<section class="paper-detail" id="paper">
+  <a href="{{ site.lab_path }}#publications">← Publications</a>
+  <div class="paper-heading">
+    <div class="paper-venue">
+      <small>{{ paper.venue }}</small>
+      {% include paper_metric.html link=true %}
+      {% include paper_award.html %}
+    </div>
+    <h1>{{ paper.title | escape }}</h1>
+    <p class="byline">{{ paper.detail_authors | default: paper.authors }}</p>
+    <div class="actions">
+      <a class="pill" href="{{ paper.paper_pdf }}">View paper on {{ paper.source | escape }} <i class="external-arrow" aria-hidden="true"></i></a>
+      {% include paper_resources.html %}
+    </div>
+  </div>
+  <div class="paper-reading">
+    {% include tldr.html paper=paper %}
+    <h2>Abstract</h2>
+    <p>{{ paper.abstract | escape }}</p>
+    <small class="abstract-source">Adapted from the <a href="{{ paper.paper_pdf }}">original paper</a>.</small>
+  </div>
+</section>

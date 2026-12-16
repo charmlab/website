@@ -27,6 +27,9 @@ topic_categories:
 papers:
 
   - title: "Robust Recourse under Causal Graph Ambiguity"
+    slug: graph-ambiguity
+    abstract: >-
+      Causal recourse typically assumes a fixed graph, yet observationally compatible graphs can predict different outcomes for the same intervention. We formulate two optimization problems for selecting low-cost interventions under graph uncertainty. Worst-Case Recourse requires a favorable prediction across all candidate graphs. Graph-Weighted Recourse relaxes this constraint according to the weight assigned to each graph. In a simulation with 1,000 instances, relaxing the constraint increased coverage from 341 to 436 instances, while successful interventions under the data-generating model fell from 251 to 184.
     authors: "Li, Sinnott, Kohandel, <u><b>Karimi</b></u>"
     venue: "arXiv:2611.34723, 2026"
     pillars: ["Selected", "Correct"]
@@ -37,6 +40,9 @@ papers:
     banner: new!
 
   - title: "TACC: Type-Aware Counterfactual Couplings for Discrete Outcomes in Gaussian-Process Causal Models"
+    slug: tacc
+    abstract: >-
+      In structural causal models, a conditional distribution for a categorical variable leaves the dependence between its potential outcomes unspecified. We extend Gaussian-process models to discrete outcomes by coupling a Gaussian threshold mechanism for ordered groups with a Gumbel-max mechanism for categories within each group. The construction supports exact inference of the exogenous noise conditional on the observed category. In synthetic experiments, misspecifying this coupling increased counterfactual error by a factor of three to nine despite comparable observational fit.
     previous_title: "Probabilistic Counterfactual Inference for Discrete Outcomes in Gaussian-Process Causal Models"
     authors: "Sinnott, <u><b>Karimi</b></u>, Kohandel"
     venue: "arXiv:2610.08689, 2026"
@@ -48,6 +54,9 @@ papers:
     banner: new!
 
   - title: "Mean Flows as Controllable Priors for Solving Inverse Problems"
+    slug: mean-flows
+    abstract: >-
+      Solving an inverse problem with a generative prior requires reconciling the prior’s dynamics with measurements of the unknown signal. We use the finite-interval transport maps learned by MeanFlow to predict how a change in the current state will affect a reconstruction. Receding-horizon state optimization uses these predictions to enforce measurement consistency during sampling. The same pretrained prior can thus be applied to multiple forward operators without task-specific retraining.
     authors: "Abdelaal, Du, <u><b>Karimi</b></u>"
     venue: "NeurIPS Workshop on Beyond Next Token Prediction, 2026"
     pillars: ["Selected"]
@@ -58,6 +67,9 @@ papers:
     banner: new!
 
   - title: "RecourseBench: A Modular Framework for Reproducible Algorithmic Recourse Evaluation"
+    slug: recoursebench
+    abstract: >-
+      Comparisons of algorithmic recourse methods depend on the data, predictive model, implementation and evaluation protocol. RecourseBench separates these components so that researchers can vary individual design choices while holding the remaining configuration fixed. The framework incorporates 27 algorithms and a procedure for checking whether their implementations reproduce claims from the original papers. An interactive interface exposes these configurations for comparative evaluation and replication.
     authors: "Khotanlou, Ahmed, Tan, Abdelaal, <u><b>Karimi</b></u>"
     venue: "arXiv preprint arXiv:2606.16113"
     pillars: ["Selected", "Correct"]
@@ -68,6 +80,9 @@ papers:
     banner: new!
 
   - title: "A Unified Perturbation Framework for Analyzing Leaderboard Stability and Manipulation"
+    slug: leaderboard
+    abstract: >-
+      We study the sensitivity of Bradley–Terry rankings to changes in pairwise preference data. Influence estimates approximate how adding, removing or reversing individual comparisons affects fitted scores. We also examine what happens when a competitor leaves the ranking. Across Chatbot Arena and six other datasets, we evaluate changes in top-k membership, Kendall’s rank correlation and uncertainty in the estimated scores. Targeted edits to fewer than 1% of comparisons can displace the leading model even when most pairwise rankings remain intact.
     authors: "Oyarhoseini, Lin, <u><b>Karimi</b></u>"
     venue: "NeurIPS 2026"
     pillars: ["Selected", "Inspect"]
@@ -78,10 +93,13 @@ papers:
     paper_pdf: "https://arxiv.org/abs/2605.15761"
     acceptance_rate: "25.7%"
     metric_source: "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/"
-    tldr: "Changing fewer than 1% of the votes in head-to-head comparisons can put a different AI model at the top of a leaderboard."
+    tldr: "Targeted changes to fewer than 1% of head-to-head votes can put a different AI model at the top of a leaderboard."
     banner: new!
 
   - title: "Metacognition Should Be the Scientific Framework for Bounded and Effective Self-Governance in Generative AI"
+    slug: self-governance
+    abstract: >-
+      We propose a framework for evaluating how generative systems monitor and regulate their own inference. Monitoring produces signals about the reliability of an intermediate result. Control determines when those signals trigger revision, further computation or deferral. We examine how prompting, iteration and modular architectures can support these functions and how the surrounding interface and workflow determine whether the signals lead to effective oversight.
     authors: "Ji, Grossmann, <u><b>Karimi</b></u>"
     venue: "arXiv preprint arXiv:2605.23981"
     pillars: []
@@ -91,6 +109,10 @@ papers:
     banner: new!
 
   - title: "Beyond Explainable AI (XAI): An Overdue Paradigm Shift and Post-XAI Research Directions"
+    slug: post-xai
+    detail_authors: "Afroogh, Ahmed, Ahrweiler, Alvarez-Melis, Arief, Barakova, Bargagli-Stoffi, Biyik, Chen, Chen, Clements, Crockett, Dhurandhar, Dogan, Dollinger, Eslami, Faisal, Farahi, Pradier, Gabriel, Garcia-Olano, Ghassemi, Ghosh, Gunes, Hajiramezanali, Haufe, Huang, Hwang, Islam, Jiao, <u><b>Karimi</b></u>, Kazeminasab, Kuzminykh, La Cava, Lim, Liu, Mofrad, Parrish, Perez-Ortiz, Raj, Swayamdipta, Talebi, Varshney, Vorvoreanu, Weng, Xiang, Xu, Zhao, Zhao"
+    abstract: >-
+      The usefulness of an explanation depends on who receives it and what decision they face. This position paper examines the assumptions behind prevailing evaluations of explainable AI and identifies research questions that extend beyond generating explanations. These include how explanations support contesting a decision, diagnosing a model failure and holding a decision maker accountable. Each application calls for evaluating the consequences of providing an explanation.
     authors: "Afroogh, ..., <u><b>Karimi</b></u>, ..."
     venue: "arXiv preprint arXiv:2602.24176"
     pillars: ["Inspect"]
@@ -100,6 +122,9 @@ papers:
     banner: new!
 
   - title: "How social context shapes value-related content in Large Language Model outputs"
+    slug: values
+    abstract: >-
+      We investigate whether the social relationship specified in a prompt affects how reliably a language model communicates a target value. One model instance generates text conditioned on a value and a relational context. A second infers the value from the generated text. We use Schwartz’s theory of basic values and Fiske’s relational models to vary these factors systematically. Variation in recovery across contexts complicates attempts to characterize a model’s values from a fixed prompting scenario.
     authors: "Ghorbansabagh, Ji, <u><b>Karimi</b></u>, Grossmann"
     venue: "COLM 2026"
     pillars: ["Inspect"]
@@ -113,6 +138,9 @@ papers:
     banner: new!
 
   - title: "Explainable AI is Causality in Disguise"
+    slug: xai-causality
+    abstract: >-
+      Many explanation methods implicitly choose a mechanism for varying inputs and deciding which dependencies to preserve. We formulate explanatory queries about data generation, model behavior and individual decisions in terms of causal models of the respective systems. Within this formulation we establish when a causal model is necessary and sufficient to answer an explanatory query. This perspective makes disagreements between methods traceable to the system being explained and the assumptions made about its structure.
     authors: "<u><b>Karimi</b></u>"
     venue: EurIPS Theory of XAI Workshop, 2025
     pillars: ["Selected", "Inspect"]
@@ -123,6 +151,9 @@ papers:
     tldr: "An AI explanation can depend on assumptions about cause and effect, even when the explanation never spells them out."
 
   - title: "Your Recourse, My Loss? Algorithmic Recourse under Shared Constraints"
+    slug: shared-constraints
+    abstract: >-
+      Standard recourse optimization treats each applicant independently. This assumption fails when decision makers have finite capacity and several applicants can act on their recommendations simultaneously. We formulate the joint allocation problem as a weighted bipartite matching between applicants and providers. Edge costs encode the interventions needed for eligibility, and capacity constraints limit the assignments each provider can accept. Comparing the joint optimum with independently optimized recommendations quantifies the welfare cost of competition for scarce places.
     authors: "Khotanlou, Larson, <u><b>Karimi</b></u>"
     venue: ACM FAccT 2026
     pillars: ["Selected", "Correct"]
@@ -137,6 +168,9 @@ papers:
     tldr: "When people compete for limited places, advice that works for one person can fail if everyone follows it."
 
   - title: "Imagining and building wise machines: The centrality of AI metacognition"
+    slug: wise-machines
+    abstract: >-
+      We distinguish the cognitive strategies a system applies to a task from the metacognitive processes that select, monitor and revise those strategies. Drawing on research on human wisdom, we examine how a system might detect gaps in its knowledge, integrate alternative perspectives and adapt its reasoning to unfamiliar circumstances. We discuss the implications for training and evaluating AI systems that participate in decisions with people.
     authors: "Johnson, <u><b>Karimi</b></u>, Bengio, Chater, Gerstenberg, Larson, Levine, Mitchell, Rahwan, Schölkopf, Grossmann"
     venue: Trends in Cognitive Sciences
     pillars: ["Selected"]
@@ -150,6 +184,9 @@ papers:
     tldr: "We argue that AI systems need to recognize the limits of their own reasoning to make better decisions with people."
 
   - title: "Temporal Convolutional Transformer for EEG Based Motor Imagery Decoding"
+    slug: tcformer
+    abstract: >-
+      TCFormer classifies motor imagery from electroencephalography using spatial and temporal features at multiple scales. A convolutional front end with several kernel sizes extracts local patterns. A Transformer encoder with grouped-query attention models longer dependencies, and a temporal convolutional decoder integrates the resulting sequence for classification. We evaluate the architecture in subject-dependent and subject-independent settings to examine the trade-off between decoding accuracy and computational cost.
     authors: "Altaheri, Karray, <u><b>Karimi</b></u>"
     venue: Scientific Reports
     pillars: ["Selected"]
@@ -164,6 +201,9 @@ papers:
 
 
   - title: "Bridging Brain with Foundation Models through Self-Supervised Learning"
+    slug: brain-foundation-models
+    abstract: >-
+      Self-supervised pretraining offers a way to reuse neural recordings across downstream tasks with limited annotations. We review how brain foundation models construct learning signals from unlabelled recordings and how multimodal methods align these signals with other data. We compare the datasets and metrics used to evaluate transfer and examine how differences between subjects and recording conditions limit generalization.
     authors: "Altaheri, Karray, Islam, Raju, <u><b>Karimi</b></u>"
     venue: "arXiv:2506.16009, 2025"
     pillars: []
@@ -173,6 +213,9 @@ papers:
     tldr: "AI can learn patterns from brain recordings even when no one has labelled what the person was doing at the time."
 
   - title: "Prospector Heads: Generalized Feature Attribution for Large Models & Data"
+    slug: prospector
+    abstract: >-
+      Feature attribution in biomedical classification often requires localizing predictive regions when training labels apply to entire samples. Prospector heads operate on representations of local input regions and learn class-specific patterns from example-level supervision. We evaluate localization across several domains, including histopathology and protein structure. The largest improvement over baseline attribution methods was 26.3 points in mean area under the precision–recall curve for localization.
     authors: "Machiraju, Derry, Desai, Guha, <u><b>Karimi</b></u>, Zou, Altman, Ré, Mallick"
     venue: "ICML 2024"
     pillars: ["Inspect"]
@@ -185,6 +228,9 @@ papers:
     tldr: "With only a few examples, our method can pinpoint which parts of a tissue image or protein structure matter for a prediction."
 
   - title: "Causal Adversarial Perturbations for Individual Fairness and Robustness in Heterogeneous Data Spaces"
+    slug: causal-perturbations
+    abstract: >-
+      Conventional adversarial neighborhoods can produce invalid comparisons when inputs include categorical attributes and causally dependent variables. We construct perturbations that account for the effects of changing a protected attribute on its descendants while allowing local variation in other features. This provides a common framework for evaluating individual fairness and adversarial robustness in heterogeneous feature spaces and for incorporating these criteria into training.
     authors: "Ehyaei, Mohammadi, <u><b>Karimi</b></u>, Samadi, Farnadi"
     venue: "AAAI 2024"
     pillars: ["Correct"]
@@ -197,6 +243,9 @@ papers:
     tldr: "To test an AI system for bias, we change a trait such as gender along with the circumstances it may have shaped, then check whether the decision changes."
 
   - title: "On the Relationship Between Explanation and Prediction: A Causal View"
+    slug: explanation-prediction
+    abstract: >-
+      Training data, hyperparameters and model choice can affect an explanation both directly and through their effects on a prediction. We use causal analysis to distinguish these pathways and quantify the extent to which variation in an explanation follows variation in the prediction. In our experiments, higher predictive performance could coincide with a larger departure from the expected relationship between an explanation and the prediction it describes.
     authors: "<u><b>Karimi</b></u>, Muandet, Kornblith, Schölkopf, Kim"
     venue: "ICML 2023"
     pillars: ["Selected", "Inspect"]
@@ -208,6 +257,9 @@ papers:
     tldr: "A more accurate model can give a less faithful explanation of what drove its prediction."
 
   - title: "On Data Manifolds Entailed by Structural Causal Models"
+    slug: causal-manifolds
+    abstract: >-
+      We characterize the geometry of the data manifold induced by a structural causal model. The structural equations provide a parameterization that relates distances along the manifold to the mechanisms generating observed variables. This construction supports reasoning about interventions and counterfactuals in the same geometric framework. We apply it to classifier explanations by computing distances along causally admissible paths between observations and candidate counterfactuals.
     authors: "Dominguez-Olmedo, <u><b>Karimi</b></u>, Arvanitidis, Schölkopf"
     venue: "ICML 2023"
     pillars: ["Inspect"]
@@ -218,6 +270,9 @@ papers:
     tldr: "The smallest change that flips an AI decision on paper can look much larger once we account for how changing one factor affects others."
 
   - title: "Robustness Implies Fairness in Causal Algorithmic Recourse"
+    slug: robustness-fairness
+    abstract: >-
+      We investigate how adversarial robustness of recourse recommendations relates to individual fairness. A causal model specifies the effects of interventions, while a pseudometric defines which individuals must receive comparable treatment under changes in protected attributes. Under this construction, individual fairness can be expressed as a special case of robustness to a specified class of perturbations. We use this relationship to formulate the joint optimization of fair and robust recourse.
     authors: "Ehyaei, <u><b>Karimi</b></u>, Schölkopf, Maghsudi"
     venue: "ACM FAccT 2023"
     pillars: ["Correct"]
@@ -228,6 +283,9 @@ papers:
     tldr: "Under certain conditions, advice that still works after small changes in someone’s circumstances also gives similar people similar options."
 
   - title: "On the Robustness of Causal Algorithmic Recourse"
+    slug: robust-recourse
+    abstract: >-
+      We formalize adversarial robustness of causal recourse as the requirement that an intervention remain effective under small perturbations of the factual instance. Minimum-cost solutions can violate this condition even for stable classifiers. We develop methods for finding robust interventions for linear and differentiable classifiers. We also examine how encouraging local linearity and greater dependence on actionable features during training affects the existence of robust interventions.
     authors: "Dominguez-Olmedo, <u><b>Karimi</b></u>, Schölkopf"
     venue: "ICML 2022"
     pillars: ["Correct"]
@@ -238,6 +296,9 @@ papers:
     tldr: "A model can make stable predictions while the actions it recommends fail after small changes to a person’s circumstances."
 
   - title: "On the Fairness of Causal Algorithmic Recourse"
+    slug: recourse-fairness
+    abstract: >-
+      We evaluate fairness in terms of the intervention cost required to obtain a favorable classification. At the group level, we compare recourse costs across protected groups. At the individual level, we use a causal model to ask whether the cost would change for the same individual under a counterfactual change in protected status. These criteria expose differences in access to recourse that aggregate classification metrics can miss.
     authors: "von Kügelgen, <u><b>Karimi</b></u>, Bhatt, Valera, Weller, Schölkopf"
     venue: "AAAI 2022"
     pillars: ["Correct"]
@@ -250,6 +311,9 @@ papers:
     tldr: "An AI system can look fair by standard measures even when reversing a rejection costs one group more than another."
 
   - title: "A Survey of Algorithmic Recourse: Contrastive Explanations & Consequential Recommendations"
+    slug: recourse-survey
+    abstract: >-
+      We organize algorithmic recourse methods by the question they answer. Contrastive explanations identify alternative feature configurations that receive a favorable prediction. Consequential recommendations identify interventions that can produce those configurations. We compare the optimization objectives, feasibility constraints and causal assumptions of the two approaches and examine how these choices affect the cost and validity of the resulting recommendations.
     authors: "<u><b>Karimi</b></u>, Barthe, Schölkopf, Valera"
     venue: "ACM Computing Surveys 2022"
     pillars: ["Selected", "Correct"]
@@ -261,6 +325,9 @@ papers:
     tldr: "Explaining why a loan was denied and finding a practical way to get it approved are different problems. Our survey compares methods for both."
 
   - title: "Algorithmic Recourse under Imperfect Causal Knowledge: a Probabilistic Approach"
+    slug: probabilistic-recourse
+    abstract: >-
+      We show why knowledge of a causal graph alone cannot guarantee that an intervention will reverse an individual decision. We then develop two ways to select low-cost interventions under uncertainty. The first uses Bayesian averaging over structural equations with additive Gaussian noise to estimate individual counterfactual outcomes. The second estimates intervention effects for groups of similar individuals under weaker assumptions about the structural equations.
     authors: "<u><b>Karimi</b></u><sup>‡</sup>, von Kügelgen<sup>‡</sup>, Schölkopf, Valera"
     venue: "NeurIPS 2020"
     pillars: ["Correct"]
@@ -273,6 +340,9 @@ papers:
     tldr: "Even when we’re unsure how an action will affect someone’s circumstances, we can estimate how likely it is to reverse a rejection."
 
   - title: "Algorithmic Recourse: from Counterfactual Explanations to Interventions"
+    slug: recourse-interventions
+    abstract: >-
+      Nearest counterfactual explanations minimize distance to a feature vector with a favorable prediction. When features are causally dependent, setting the indicated attributes can induce further changes that invalidate that prediction. We formulate recourse as an optimization over feasible interventions in a structural causal model. For each candidate intervention we propagate its effects through the model and minimize action cost subject to a favorable classification of the resulting counterfactual.
     authors: "<u><b>Karimi</b></u>, Schölkopf, Valera"
     venue: "ACM FAccT 2021"
     pillars: ["Correct"]
@@ -287,6 +357,9 @@ papers:
     tldr: "A higher salary could qualify you for a loan, but taking a new job might reset your employment history. Our method weighs both effects."
 
   - title: "Scaling Guarantees for Nearest Counterfactual Explanations"
+    slug: scaling-counterfactuals
+    abstract: >-
+      We formulate nearest counterfactual search as a mixed-integer optimization problem to obtain distance guarantees for complex predictive models, including neural networks. The formulation supports multiple solutions and permits the solver to bound the optimality gap. On Adult, COMPAS and Credit, the method produced counterfactuals for all evaluated instances with runtimes comparable to gradient-based methods.
     authors: "Mohammadi, <u><b>Karimi</b></u>, Barthe, Valera"
     venue: "ACM AIES 2021"
     pillars: ["Correct"]
@@ -297,6 +370,9 @@ papers:
     tldr: "Our method finds a small change that reverses an AI decision and can prove how close it is to the smallest possible change."
 
   - title: "Model-Agnostic Counterfactual Explanations for Consequential Decisions"
+    slug: mace
+    abstract: >-
+      MACE encodes the classifier, admissible feature changes and a distance bound as logical constraints. Repeated satisfiability checks refine the bound on the distance to a counterfactual with the opposite prediction. The formulation accommodates discrete and continuous attributes, multiple distance functions and classifiers without usable gradients. Experiments on real datasets examine coverage, optimality and the generation of diverse alternatives.
     authors: "<u><b>Karimi</b></u>, Barthe, Valera"
     venue: "AISTATS 2020"
     pillars: ["Correct"]
@@ -307,6 +383,9 @@ papers:
     tldr: "MACE can find the smallest change that would reverse an automated decision across several kinds of AI models."
 
   - title: "Distance Correlation Autoencoder"
+    slug: distance-correlation
+    abstract: >-
+      We study dependence between latent coordinates learned by an autoencoder. A covariance criterion can leave nonlinear associations between coordinates undetected. Distance correlation measures dependence through pairwise distances between observations and can detect such associations. We use this criterion to examine how the structure of the latent representation relates to the reconstruction objective.
     authors: "Wang, <u><b>Karimi</b></u>, Ghodsi"
     venue: "IJCNN 2018"
     pillars: []
@@ -316,6 +395,9 @@ papers:
     tldr: "When a model compresses data, our method checks whether the patterns it keeps are independent or still related."
 
   - title: "FEELS: a Full-Spectrum Enhanced Emotion Learning System for Assisting People with Autism Spectrum Disorder"
+    slug: feels
+    abstract: >-
+      FEELS is a prototype for identifying facial expressions in a live video stream. A convolutional network detects facial landmarks, and a temporal model combines frame-level features with a long short-term memory network to classify expressions over time. We examine the feasibility of providing real-time feedback to support emotion recognition for autistic users and discuss the challenges of extending the system to natural settings.
     authors: "<u><b>Karimi</b></u>, Boroomand, Pfisterer, Wong"
     venue: "CVIS 2018"
     pillars: []
@@ -325,6 +407,9 @@ papers:
     tldr: "FEELS helps autistic learners practise recognizing emotions on a computer."
 
   - title: "SRP: Efficient class-aware embedding learning for large-scale data via supervised random projections"
+    slug: srp
+    abstract: >-
+      Supervised random projections use class information to construct low-dimensional representations of large labelled datasets. We incorporate label relationships into the projection so that the embedding retains information useful for separating classes. The method addresses the computational cost of learning a supervised embedding when both the number of observations and the dimensionality of the input are large.
     authors: "<u><b>Karimi</b></u>, Wong, Ghodsi"
     venue: "arXiv"
     pillars: []
@@ -334,6 +419,9 @@ papers:
     tldr: "Knowing which examples belong together helps us shrink large datasets while keeping different groups easy to tell apart."
 
   - title: "Ensembles of Random Projections for Nonlinear Dimensionality Reduction"
+    slug: projection-ensembles
+    abstract: >-
+      We examine how nonlinear transformations of random projections affect the stability and generalization of low-dimensional embeddings. Building on linear and rectified projections, we introduce an ensemble based on nonlinear maximum random projections. We compare its embedding performance with linear projections and principal component analysis on three datasets and evaluate how consistently the learned representation transfers to new observations.
     authors: "<u><b>Karimi</b></u>, Shafiee, Ghodsi, Wong"
     venue: "CVIS 2017"
     pillars: []
@@ -343,6 +431,9 @@ papers:
     tldr: "Combining several simplified views of a dataset can reveal patterns that a single view misses."
 
   - title: "Synthesizing Deep Neural Network Architectures using Biological Synaptic Strength Distributions"
+    slug: synaptic-strength
+    abstract: >-
+      We investigate how the distribution of convolutional connection strengths influences learning with limited training data. We synthesize networks using distributions motivated by biological synapses, including log-normal weights and spatially correlated center–surround patterns. An exploratory comparison of the resulting architectures examines how these distributional assumptions influence classification performance in the small-sample regime.
     authors: "<u><b>Karimi</b></u>, Shafiee, Ghodsi, Wong"
     venue: "CCN 2017"
     pillars: []
@@ -352,6 +443,9 @@ papers:
     tldr: "We use patterns in how strongly brain cells connect to design neural networks that train on small datasets."
 
   - title: "Discovery Radiomics via a Mixture of Deep ConvNet Sequencers for Multi-parametric MRI Prostate Cancer Classification"
+    slug: prostate-mri
+    abstract: >-
+      We develop a radiomics framework in which a mixture of convolutional networks learns complementary feature sequences from multiparametric prostate MRI. The networks extract image features tailored to the classification task. We compare these learned representations with handcrafted radiomic features on clinical MRI data for binary prostate cancer classification.
     authors: "<u><b>Karimi</b></u>, Chung, Shafiee, Khalvati, Haider, Ghodsi, Wong"
     venue: "ICIAR 2017"
     pillars: []
@@ -363,6 +457,9 @@ papers:
     tldr: "Combining different types of MRI scans lets a model use complementary clues to classify prostate cancer."
 
   - title: "Key-Value Memory Networks for Directly Reading Documents"
+    slug: key-value-memory
+    abstract: >-
+      We extend memory networks by assigning separate representations to the address and content of each memory slot. The model compares a question with the keys, then uses the resulting attention weights to aggregate values. This separation allows contextual features to guide retrieval while retaining candidate answers in the values. We evaluate the architecture for question answering over structured knowledge and natural-language documents.
     authors: "Miller, Fisch, Dodge, <u><b>Karimi</b></u>, Bordes, Weston"
     venue: "EMNLP 2016"
     pillars: ["Selected"]
@@ -374,6 +471,9 @@ papers:
     tldr: "A question-answering system can use one part of a sentence to find the right passage and another part to extract the answer."
 
   - title: "Spatio-temporal Saliency Detection using Abstracted Fully-Connected Graphical Models"
+    slug: video-saliency
+    abstract: >-
+      We formulate video saliency detection as inference in a fully connected graphical model over abstracted video regions. Spatial appearance and temporal changes provide complementary cues about the prominence of each region. The model integrates relationships across regions and frames to estimate a spatially resolved saliency map for the video sequence.
     authors: "<u><b>Karimi</b></u>, Shafiee, Scharfenberger, BenDaya, Haider, Talukdar, Clausi, Wong"
     venue: "ICIP 2016"
     pillars: []
@@ -385,6 +485,9 @@ papers:
     tldr: "Our method uses both appearance and movement to identify which parts of a video are likely to catch a viewer’s eye."
 
   - title: "Automated detection and cell density assessment of keratocytes in the human corneal stroma from ultrahigh resolution optical coherence tomograms"
+    slug: corneal-cells
+    abstract: >-
+      We develop an automated procedure for detecting keratocytes in volumetric images of the human corneal stroma acquired with ultrahigh-resolution optical coherence tomography. The method localizes individual cells and uses their counts and the imaged volume to estimate stromal cell density. We examine how the resulting density estimates vary with depth through the cornea.
     authors: "<u><b>Karimi</b></u>, Wong, Bizheva"
     venue: "Biomedical Optics Express"
     pillars: []

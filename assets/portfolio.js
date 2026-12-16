@@ -27,6 +27,12 @@ if (search) {
     filter();
   }
   search.oninput = filter;
+  for (const link of document.querySelectorAll('.lab-questions [data-pillar]')) {
+    link.onclick = () => {
+      search.value = '';
+      selectCategory(link.dataset.pillar);
+    };
+  }
   for (const button of categories) button.onclick = () => selectCategory(button.value);
   showAll.onclick = () => {
     search.value = '';

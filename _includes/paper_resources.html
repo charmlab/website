@@ -1,0 +1,7 @@
+    {% if paper.post %}
+      {% assign blog_post = site.posts | where: "slug", paper.post | first %}
+      {% if blog_post %}<a href="{{ blog_post.url }}">Blog →</a>{% endif %}
+    {% endif %}
+    {% if paper.slides %}<a href="{{ paper.slides }}">Slides <i class="external-arrow" aria-hidden="true"></i></a>{% endif %}
+    {% if paper.code %}<a href="{{ paper.code }}">Code <i class="external-arrow" aria-hidden="true"></i></a>{% endif %}
+    {% if paper.video %}<a href="{{ paper.video }}">Video <i class="external-arrow" aria-hidden="true"></i></a>{% endif %}

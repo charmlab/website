@@ -17,7 +17,9 @@
     </nav>
   </header>
   <main>
-    {% if page.collection == "posts" %}
+    {% if page.paper %}
+      {% include paper_detail.html %}
+    {% elsif page.collection == "posts" %}
       <section class="post" id="post">
         <a href="{{ site.lab_path }}#publications">← Publications</a>
         <h1>{{ page.title | escape }}</h1>

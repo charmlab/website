@@ -28,37 +28,6 @@ show_blog: false
     {% include capability_gap.html %}
   </div>
   {% include lab_questions.html %}
-  <div id="projects">
-    <h2>Inspect &amp; Correct</h2>
-    <div class="grid">
-      {% for pillar in site.data.lab.pillars %}
-        <div id="{{ pillar.name | downcase }}">
-          <h3>{{ pillar.name }}</h3>
-          <p>{{ pillar.description }}</p>
-          <ul>
-            {% for example in pillar.examples %}
-              {% assign work = publications.papers | where: "project_id", example | first %}
-              <li>
-                {% if work.paper_pdf != empty %}<a href="{{ work.paper_pdf }}">{{ work.project_label | default: work.title | escape }} <i class="external-arrow" aria-hidden="true"></i></a>{% else %}{{ work.project_label | default: work.title | escape }}{% endif %}
-                <span>{{ work.venue }}</span>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-      {% endfor %}
-    </div>
-    {% assign wise = publications.papers | where: "project_id", "wise-machines" | first %}
-    <h3>Exploratory work</h3>
-    <p>We’re exploring <a href="{{ wise.paper_pdf }}">metacognition</a> and self-correction. Can a model recognize when its reasoning goes wrong and revise its answer? We’re also exploring continual learning, including how a model can learn from new examples without losing what it already knows.</p>
-    <h3>Other past work</h3>
-    <ul class="other-projects">
-      {% for work in publications.papers %}
-        {% if work.other_project %}
-          <li><a href="{{ work.paper_pdf }}">{{ work.other_project }} <i class="external-arrow" aria-hidden="true"></i></a></li>
-        {% endif %}
-      {% endfor %}
-    </ul>
-  </div>
 </section>
 <section id="publications">
   <div class="heading">

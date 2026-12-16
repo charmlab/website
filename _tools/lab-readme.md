@@ -5,7 +5,7 @@ This Jekyll repository builds the website at research.amirhkarimi.com. It has it
 ## Contribute
 
 1. Create a branch in the lab repository. For a photo, put a square JPG, PNG, or WebP in `assets/profile-pics/` and update your entry in `_data/group.yaml`. Use `image: "/assets/profile-pics/your-name.jpg"`. Omit the field to show initials. Only upload a photo you have permission to publish.
-2. For a paper, add a record to `_data/publications.yaml` with title, authors, venue, paper_pdf, pillars, and a one-sentence `tldr`. Use Inspect or Correct for a clear fit. Leave pillars empty ([]) for other or exploratory work. Add Selected for featured work. Supply metric_source with any acceptance_rate or impact_factor. Include impact_year for journal metrics. Leave unknown values out.
+2. For a paper, add a record to `_data/publications.yaml` with a unique, permanent lowercase `slug` (words separated by hyphens), title, authors, venue, paper_pdf, pillars, a one-sentence `tldr` and a technical `abstract`. Jekyll generates a page for each slug. Use Inspect or Correct for a clear fit. Leave pillars empty ([]) for other or exploratory work. Add Selected for featured work. Supply metric_source with any acceptance_rate or impact_factor. Include impact_year for journal metrics. Leave unknown values out.
 3. Add a Markdown file in `_posts/YYYY-MM-DD-your-slug.md` using the existing article as a model. Use a publication date up to today. Set `post: your-slug` in the matching paper. The paper links to the published post. The sample post is unpublished. Omit `published: false` when your post is ready. Each article opens with the paper’s TL;DR and links back to Publications. Build on it with an example in the post body.
 
 ```yaml
